@@ -1,0 +1,415 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mi perfil – UIDE Eats</title>
+  <link rel="stylesheet" href="main.css"/>
+  <link rel="stylesheet" href="usuario.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="emoji">🎓</span>
+      <span>UIDE Eats</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="pedido.html">Mis pedidos</a>
+    </div>
+    <div class="nav-actions">
+      <a href="carrito.html" class="icon-btn" title="Carrito">
+        🛒 <span class="cart-badge">0</span>
+      </a>
+      <a href="usuario.html" class="icon-btn active" title="Perfil">👤</a>
+      <a href="login.html" class="btn btn-primary btn-sm">Ingresar</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="breadcrumb" style="padding-top:1.5rem; margin-bottom:0;">
+      <a href="index.html">Inicio</a>
+      <span class="sep">›</span>
+      <span>Mi perfil</span>
+    </div>
+
+    <!-- Sin sesión -->
+    <div id="no-sesion" style="display:none;text-align:center;padding:4rem 1rem;">
+      <div style="font-size:3rem;margin-bottom:1rem;">🔒</div>
+      <h3>Inicia sesión para ver tu perfil</h3>
+      <p style="color:var(--text-muted);margin-bottom:1.5rem;">Necesitas una cuenta para acceder a esta sección.</p>
+      <a href="login.html" class="btn btn-primary">Iniciar sesión</a>
+    </div>
+
+    <div id="perfil-layout" class="profile-layout" style="display:none;">
+
+      <!-- SIDEBAR -->
+      <aside class="profile-sidebar">
+        <div class="profile-card">
+          <div class="profile-card-top">
+            <div class="profile-avatar-wrap">
+              <div class="profile-avatar" id="avatar-initials">?</div>
+            </div>
+            <h3 id="sidebar-nombre">—</h3>
+            <p id="sidebar-email">—</p>
+          </div>
+
+          <div class="profile-stats">
+            <div class="pstat">
+              <strong id="stat-pedidos">—</strong>
+              <span>Pedidos</span>
+            </div>
+            <div class="pstat">
+              <strong id="stat-miembro">—</strong>
+              <span>Miembro desde</span>
+            </div>
+          </div>
+
+          <nav class="profile-nav">
+            <div class="profile-nav-item active" onclick="showSection('personal', this)">
+              <span class="nav-icon">👤</span>
+              <span>Datos personales</span>
+              <span class="nav-arrow">›</span>
+            </div>
+            <div class="profile-nav-item" onclick="showSection('historial', this)">
+              <span class="nav-icon">📋</span>
+              <span>Historial de pedidos</span>
+              <span class="nav-arrow">›</span>
+            </div>
+            <div id="nav-repartidor" class="profile-nav-item" style="display:none;" onclick="showSection('repartidor', this)">
+              <span class="nav-icon">🛵</span>
+              <span>Ser repartidor</span>
+              <span class="nav-arrow">›</span>
+            </div>
+            <div class="divider"></div>
+            <div class="profile-nav-item danger" onclick="cerrarSesion()">
+              <span class="nav-icon">🚪</span>
+              <span>Cerrar sesión</span>
+            </div>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <div class="profile-content">
+
+        <!-- SECCIÓN PERSONAL -->
+        <div id="section-personal">
+          <div class="content-section">
+            <div class="content-section-header">
+              <div>
+                <h2>Datos personales</h2>
+                <p>Actualiza tu nombre de perfil</p>
+              </div>
+              <button class="btn btn-outline btn-sm" id="editBtn" onclick="toggleEdit()">✏️ Editar</button>
+            </div>
+            <div class="content-section-body">
+              <div class="profile-form">
+                <div class="form-group">
+                  <label class="form-label">Nombre completo</label>
+                  <div class="input-group">
+                    <span class="input-icon">👤</span>
+                    <input type="text" class="form-input" id="f-nombre" placeholder="Tu nombre" disabled/>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Correo electrónico</label>
+                  <div class="input-group">
+                    <span class="input-icon">✉️</span>
+                    <input type="email" class="form-input" id="f-email" disabled/>
+                  </div>
+                  <span class="form-hint">El correo no se puede cambiar</span>
+                </div>
+                <div id="formActions" style="display:none;">
+                  <div style="display:flex;gap:.75rem;">
+                    <button class="btn btn-primary" onclick="saveProfile()">💾 Guardar cambios</button>
+                    <button class="btn btn-ghost" onclick="cancelEdit()">Cancelar</button>
+                  </div>
+                </div>
+                <div id="edit-msg" class="alert" style="display:none;margin-top:.75rem;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECCIÓN REPARTIDOR (solo rol_id=1) -->
+        <div id="section-repartidor" style="display:none;">
+          <div class="content-section">
+            <div class="content-section-header">
+              <div>
+                <h2>🛵 Ser repartidor</h2>
+                <p>Gana dinero entregando pedidos dentro del campus</p>
+              </div>
+            </div>
+            <div class="content-section-body">
+              <div style="background:var(--bg-alt);border-radius:var(--radius);padding:1.25rem;margin-bottom:1.25rem;">
+                <p style="font-size:.9rem;color:var(--text-muted);margin:0;">
+                  Al convertirte en repartidor podrás ver y tomar pedidos disponibles en el campus.
+                  Solo necesitas tu número de cédula para verificar tu identidad.
+                </p>
+              </div>
+              <div class="profile-form">
+                <div class="form-group">
+                  <label class="form-label">Número de cédula</label>
+                  <div class="input-group">
+                    <span class="input-icon">🪪</span>
+                    <input type="text" class="form-input" id="cedula-input"
+                           placeholder="10 dígitos" maxlength="10" inputmode="numeric"/>
+                  </div>
+                  <span class="form-hint">Debe tener exactamente 10 dígitos</span>
+                </div>
+                <div>
+                  <button class="btn btn-primary" onclick="convertirRepartidor()">
+                    🛵 Quiero ser repartidor
+                  </button>
+                </div>
+                <div id="rep-msg" class="alert" style="display:none;margin-top:.75rem;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECCIÓN HISTORIAL -->
+        <div id="section-historial" style="display:none;">
+          <div class="content-section">
+            <div class="content-section-header">
+              <div>
+                <h2>Historial de pedidos</h2>
+                <p id="historial-subtitle">Cargando...</p>
+              </div>
+            </div>
+            <div class="content-section-body">
+              <div id="historial-lista">
+                <div style="text-align:center;padding:2rem;color:var(--text-muted);">Cargando pedidos...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /profile-content -->
+    </div><!-- /profile-layout -->
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      © 2026 <span>UIDE Eats</span>. Proyecto Integrador – Quinto Nivel UIDE
+    </div>
+  </div>
+</footer>
+
+<script src="api.js?v=5"></script>
+<script>
+  var usuarioActual = null;
+
+  function showSection(name, el) {
+    ['personal', 'historial', 'repartidor'].forEach(function(s) {
+      document.getElementById('section-' + s).style.display = 'none';
+    });
+    document.getElementById('section-' + name).style.display = 'block';
+    document.querySelectorAll('.profile-nav-item:not(.danger)').forEach(function(item) {
+      item.classList.remove('active');
+    });
+    if (el) el.classList.add('active');
+
+    if (name === 'historial') cargarHistorial();
+  }
+
+  function cerrarSesion() {
+    if (confirm('¿Cerrar sesión?')) {
+      logout();
+      window.location.href = 'login.html';
+    }
+  }
+
+  function toggleEdit() {
+    document.getElementById('f-nombre').disabled = false;
+    document.getElementById('formActions').style.display = 'block';
+    document.getElementById('editBtn').style.display = 'none';
+    document.getElementById('edit-msg').style.display = 'none';
+  }
+
+  async function saveProfile() {
+    var nombre = document.getElementById('f-nombre').value.trim();
+    var msgEl  = document.getElementById('edit-msg');
+    if (!nombre) { return; }
+    try {
+      await apiActualizarPerfil(usuarioActual.id, { nombre: nombre });
+      usuarioActual.nombre = nombre;
+      setUsuario(usuarioActual);
+      document.getElementById('sidebar-nombre').textContent = nombre;
+      document.getElementById('avatar-initials').textContent = _initials(nombre);
+      cancelEdit();
+      msgEl.className = 'alert alert-success';
+      msgEl.textContent = '✓ Perfil actualizado';
+      msgEl.style.display = 'flex';
+      setTimeout(function() { msgEl.style.display = 'none'; }, 3000);
+    } catch(e) {
+      msgEl.className = 'alert alert-error';
+      msgEl.textContent = '❌ ' + e.message;
+      msgEl.style.display = 'flex';
+    }
+  }
+
+  function cancelEdit() {
+    document.getElementById('f-nombre').disabled = true;
+    document.getElementById('formActions').style.display = 'none';
+    document.getElementById('editBtn').style.display = '';
+  }
+
+  function _initials(nombre) {
+    var partes = (nombre || '').trim().split(' ');
+    return ((partes[0] || '')[0] || '') + ((partes[1] || '')[0] || '');
+  }
+
+  function formatFecha(str) {
+    if (!str) return '';
+    var d = new Date(str.replace(' ', 'T'));
+    if (isNaN(d)) return str;
+    return d.toLocaleDateString('es-EC', { day:'2-digit', month:'short', year:'numeric' });
+  }
+
+  function formatAnio(str) {
+    if (!str) return '—';
+    var d = new Date(str.replace(' ', 'T'));
+    if (isNaN(d)) return str;
+    return d.getFullYear().toString();
+  }
+
+  var ESTADO_COLOR = {
+    'solicitado':    'badge-warning',
+    'en preparación':'badge-primary',
+    'en camino':     'badge-primary',
+    'entregado':     'badge-success',
+  };
+
+  async function cargarHistorial() {
+    var lista    = document.getElementById('historial-lista');
+    var subtitle = document.getElementById('historial-subtitle');
+    lista.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--text-muted);">Cargando pedidos...</div>';
+    try {
+      var resp = await apiGetMisPedidos(usuarioActual.id);
+      var pedidos = resp.pedidos || [];
+      subtitle.textContent = pedidos.length + ' pedido' + (pedidos.length !== 1 ? 's' : '');
+      if (pedidos.length === 0) {
+        lista.innerHTML = '<div style="text-align:center;padding:3rem 1rem;">' +
+          '<div style="font-size:2.5rem;margin-bottom:.75rem;">📦</div>' +
+          '<h4>Aún no tienes pedidos</h4>' +
+          '<p style="color:var(--text-muted);margin:.5rem 0 1.25rem;">Realiza tu primer pedido en los restaurantes del campus.</p>' +
+          '<a href="index.html" class="btn btn-primary">Explorar restaurantes</a>' +
+          '</div>';
+        return;
+      }
+      lista.innerHTML = '';
+      pedidos.forEach(function(p) {
+        var colorClass  = ESTADO_COLOR[p.estado] || 'badge-dark';
+        var itemsResumen = (p.items || []).slice(0, 3).map(function(i) {
+          return '<span class="order-item-chip">' + i.cantidad + '× ' + i.nombre + '</span>';
+        }).join('');
+        lista.innerHTML +=
+          '<div class="order-card">' +
+            '<div class="order-card-header">' +
+              '<span class="order-rest-icon">' + (p.tienda_emoji || '🍽️') + '</span>' +
+              '<div class="order-header-info">' +
+                '<div class="order-rest-name">' + (p.tienda_nombre || '—') + '</div>' +
+                '<div class="order-meta">📅 ' + formatFecha(p.fecha_creacion) + '</div>' +
+              '</div>' +
+              '<div class="order-header-right">' +
+                '<span class="order-total">$' + (p.total || 0).toFixed(2) + '</span>' +
+                '<span class="badge ' + colorClass + '">' + (p.estado || 'solicitado') + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="order-card-items">' + itemsResumen + '</div>' +
+            '<div class="order-card-footer">' +
+              '<a href="pedido.html?id=' + p.id + '" class="btn btn-ghost btn-xs">Ver detalles →</a>' +
+            '</div>' +
+          '</div>';
+      });
+    } catch(e) {
+      lista.innerHTML = '<p style="color:var(--text-muted);padding:1rem;">No se pudieron cargar los pedidos.</p>';
+    }
+  }
+
+  async function initPerfil() {
+    var u = getUsuario();
+    if (!u) {
+      document.getElementById('no-sesion').style.display = '';
+      return;
+    }
+    document.getElementById('perfil-layout').style.display = '';
+    usuarioActual = u;
+
+    // Datos básicos desde localStorage
+    document.getElementById('sidebar-nombre').textContent = u.nombre || '—';
+    document.getElementById('sidebar-email').textContent  = u.email  || '—';
+    document.getElementById('avatar-initials').textContent = _initials(u.nombre);
+    document.getElementById('f-nombre').value = u.nombre || '';
+    document.getElementById('f-email').value  = u.email  || '';
+
+    // Recargar desde API
+    try {
+      var perfil = await apiGetPerfil(u.id);
+      document.getElementById('sidebar-nombre').textContent = perfil.nombre;
+      document.getElementById('f-nombre').value = perfil.nombre;
+      document.getElementById('f-email').value  = perfil.email;
+      document.getElementById('avatar-initials').textContent = _initials(perfil.nombre);
+      document.getElementById('stat-miembro').textContent = formatAnio(perfil.created_at);
+      usuarioActual = { id: perfil.id, nombre: perfil.nombre, email: perfil.email };
+    } catch(e) { /* usa datos locales */ }
+
+    // Contar pedidos
+    try {
+      var resp = await apiGetMisPedidos(u.id);
+      document.getElementById('stat-pedidos').textContent = (resp.pedidos || []).length;
+    } catch(e) {
+      document.getElementById('stat-pedidos').textContent = '0';
+    }
+
+    // Mostrar opción de repartidor solo a clientes
+    if (u.rol_id === 1) {
+      document.getElementById('nav-repartidor').style.display = '';
+    }
+  }
+
+  async function convertirRepartidor() {
+    var cedula = document.getElementById('cedula-input').value.trim();
+    var msgEl  = document.getElementById('rep-msg');
+    msgEl.style.display = 'none';
+
+    if (!cedula || !/^\d{10}$/.test(cedula)) {
+      msgEl.className = 'alert alert-error';
+      msgEl.textContent = '❌ La cédula debe tener exactamente 10 dígitos numéricos';
+      msgEl.style.display = 'flex';
+      return;
+    }
+
+    var btn = document.querySelector('#section-repartidor .btn-primary');
+    btn.disabled = true;
+    btn.textContent = 'Verificando...';
+
+    try {
+      var resp = await apiConvertirRepartidor(usuarioActual.id, cedula);
+      msgEl.className = 'alert alert-success';
+      msgEl.textContent = '✓ ' + resp.mensaje;
+      msgEl.style.display = 'flex';
+      setTimeout(function() { window.location.href = 'repartidor.html'; }, 1500);
+    } catch(e) {
+      msgEl.className = 'alert alert-error';
+      msgEl.textContent = '❌ ' + e.message;
+      msgEl.style.display = 'flex';
+      btn.disabled = false;
+      btn.textContent = '🛵 Quiero ser repartidor';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', initPerfil);
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+/* ===== PRODUCT DETAIL ===== */
+.detail-layout {
+  display: grid; grid-template-columns: 1fr 420px;
+  gap: 3rem; padding: 2.5rem 0;
+  align-items: start;
+}
+ 
+/* Left: Product Image + Info */
+.detail-media { position: sticky; top: calc(var(--nav-height) + 1.5rem); }
+.detail-img-main {
+  border-radius: var(--radius-lg); overflow: hidden;
+  height: 420px; background: var(--bg-alt); position: relative;
+  margin-bottom: 1rem;
+}
+.detail-img-main img { width: 100%; height: 100%; object-fit: cover; }
+.detail-img-badge {
+  position: absolute; top: 1rem; left: 1rem;
+  display: flex; gap: 0.5rem;
+}
+.detail-img-thumbs {
+  display: flex; gap: 0.75rem; overflow-x: auto; scrollbar-width: none;
+}
+.detail-img-thumbs::-webkit-scrollbar { display: none; }
+.thumb {
+  width: 72px; height: 72px; border-radius: var(--radius-sm);
+  overflow: hidden; cursor: pointer; flex-shrink: 0;
+  border: 2px solid transparent; transition: var(--transition);
+  background: var(--bg-alt);
+}
+.thumb:hover { border-color: var(--primary-mid); }
+.thumb.active { border-color: var(--primary); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+ 
+/* Right: Detail Content */
+.detail-content {}
+.detail-restaurant-link {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  color: var(--primary); font-weight: 600; font-size: 0.875rem;
+  background: var(--primary-light); padding: 0.3rem 0.75rem; border-radius: 20px;
+  margin-bottom: 1rem; transition: var(--transition);
+}
+.detail-restaurant-link:hover { background: var(--primary); color: white; }
+ 
+.detail-content h1 { margin-bottom: 0.625rem; font-size: clamp(1.5rem, 2.5vw, 2rem); }
+.detail-content .detail-desc { color: var(--text-muted); margin-bottom: 1.25rem; font-size: 0.9375rem; line-height: 1.7; }
+ 
+.detail-price-row {
+  display: flex; align-items: baseline; gap: 0.875rem; margin-bottom: 0.5rem;
+}
+.price-main { font-family: var(--font-display); font-size: 2.25rem; font-weight: 800; color: var(--primary); }
+.price-original { font-size: 1.1rem; text-decoration: line-through; color: var(--text-muted); }
+.price-savings { background: var(--success-light); color: var(--success); font-size: 0.8125rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 20px; }
+ 
+.detail-rating-row { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.75rem; }
+.detail-rating-row .divider-v { width: 1px; height: 16px; background: var(--border); }
+ 
+/* Options / Customization */
+.options-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.25rem; margin-bottom: 1rem;
+}
+.options-card h3 { margin-bottom: 0.25rem; }
+.options-card .options-hint { font-size: 0.8125rem; color: var(--text-muted); margin-bottom: 1rem; }
+ 
+.option-list { display: flex; flex-direction: column; gap: 0.625rem; }
+.option-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.75rem 1rem; border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+  cursor: pointer; transition: var(--transition);
+}
+.option-item:hover { border-color: var(--primary-mid); }
+.option-item.selected { border-color: var(--primary); background: var(--primary-light); }
+.option-item input[type="radio"], .option-item input[type="checkbox"] { accent-color: var(--primary); }
+.option-label { display: flex; align-items: center; gap: 0.625rem; flex: 1; }
+.option-label .opt-emoji { font-size: 1.1rem; }
+.option-label .opt-name { font-weight: 600; font-size: 0.9rem; }
+.option-label .opt-sub { font-size: 0.8rem; color: var(--text-muted); }
+.option-price { font-weight: 700; font-size: 0.875rem; color: var(--primary); }
+.option-price.free { color: var(--success); }
+ 
+/* Add to cart section */
+.add-to-cart-section {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem;
+  position: sticky; bottom: 1rem;
+}
+.add-to-cart-section .qty-row {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem;
+}
+.add-to-cart-section .qty-label { font-weight: 600; }
+.total-line { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+.total-line .total-label { font-size: 0.875rem; color: var(--text-muted); }
+.total-line .total-price { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: var(--dark); }
+ 
+/* Notes */
+.notes-section { margin-top: 0.875rem; }
+.notes-section label { display: block; font-weight: 600; font-size: 0.875rem; margin-bottom: 0.4rem; }
+.notes-section textarea {
+  width: 100%; padding: 0.75rem; border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 0.875rem;
+  resize: none; outline: none; transition: var(--transition); color: var(--text);
+  background: var(--bg);
+}
+.notes-section textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+ 
+/* Related section */
+.related-section { padding: 2.5rem 0; border-top: 1px solid var(--border); }
+ 
+@media (max-width: 900px) {
+  .detail-layout { grid-template-columns: 1fr; gap: 2rem; }
+  .detail-media { position: static; }
+  .detail-img-main { height: 280px; }
+}
+
+/* ===== RESPONSIVE MÓVIL ===== */
+@media (max-width: 640px) {
+  /* Layout padding */
+  .detail-layout { padding: 1.5rem 0; gap: 1.5rem; }
+
+  /* Imagen principal */
+  .detail-img-main { height: 220px; border-radius: var(--radius); }
+
+  /* Thumbnails */
+  .thumb { width: 60px; height: 60px; }
+
+  /* Precio */
+  .price-main { font-size: 1.75rem; }
+  .detail-price-row { flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
+  /* Rating row */
+  .detail-rating-row { flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; }
+
+  /* Add to cart: ya es sticky bottom, ajustar padding */
+  .add-to-cart-section { padding: 1.25rem; border-radius: var(--radius); }
+  .add-to-cart-section .qty-row { margin-bottom: 1rem; }
+
+  /* Options */
+  .options-card { padding: 1rem; }
+  .option-item { padding: 0.625rem 0.875rem; }
+  .option-label .opt-name { font-size: 0.8375rem; }
+
+  /* Texto largo */
+  .detail-content h1 { word-break: break-word; }
+  .detail-content .detail-desc { word-break: break-word; }
+}

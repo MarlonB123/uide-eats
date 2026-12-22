@@ -1,0 +1,172 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Producto – UIDE Eats</title>
+  <link rel="stylesheet" href="main.css"/>
+  <link rel="stylesheet" href="detalle.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="emoji">🎓</span>
+      <span>UIDE Eats</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="pedido.html">Mis pedidos</a>
+    </div>
+    <div class="nav-actions">
+      <a href="carrito.html" class="icon-btn" title="Carrito">
+        🛒 <span class="cart-badge" id="cartBadge">0</span>
+      </a>
+      <a href="login.html" class="btn btn-primary btn-sm" id="btnLogin">Ingresar</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+
+    <div class="breadcrumb" style="padding-top:1.5rem;">
+      <a href="index.html">Inicio</a>
+      <span class="sep">›</span>
+      <a href="restaurante.html" id="breadRest">Restaurante</a>
+      <span class="sep">›</span>
+      <span id="breadNombre">Producto</span>
+    </div>
+
+    <div class="detail-layout">
+
+      <!-- Imagen -->
+      <div class="detail-media">
+        <div class="detail-img-main">
+          <img id="prodImg" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700&h=480&fit=crop&auto=format" alt="Producto"/>
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="detail-content">
+
+        <a id="linkRest" href="restaurante.html" class="detail-restaurant-link">Cargo →</a>
+
+        <h1 id="prodNombre">Producto</h1>
+        <p class="detail-desc" id="prodDesc">Descripción del producto.</p>
+
+        <div class="detail-price-row">
+          <span class="price-main" id="prodPrecio">$0.00</span>
+        </div>
+
+        <div class="add-to-cart-section" style="margin-top:1.5rem;">
+          <div class="qty-row">
+            <span class="qty-label">Cantidad</span>
+            <div class="qty-control">
+              <button class="qty-btn" onclick="cambiarCantidad(-1)">−</button>
+              <span class="qty-val" id="qty">1</span>
+              <button class="qty-btn" onclick="cambiarCantidad(1)">+</button>
+            </div>
+          </div>
+
+          <div class="total-line" style="margin-top:1rem;">
+            <span class="total-label">Total</span>
+            <span class="total-price" id="totalPrecio">$0.00</span>
+          </div>
+
+          <button class="btn btn-primary btn-full btn-lg" style="margin-top:1rem;" onclick="agregarAlCarrito()">
+            Agregar al carrito
+          </button>
+
+          <div class="notes-section" style="margin-top:1rem;">
+            <label>Notas (opcional)</label>
+            <textarea id="notasInput" rows="2" placeholder="Ej: Sin cebolla, poco picante..."></textarea>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      © 2026 <span>UIDE Eats</span>. Proyecto Integrador – Quinto Nivel UIDE
+    </div>
+  </div>
+</footer>
+
+<script src="api.js?v=5"></script>
+<script src="restaurante.js?v=6"></script>
+<script>
+  var prod = null;
+  var precioBase = 0;
+
+  (function init() {
+    var raw = localStorage.getItem('producto_detalle');
+    if (raw) {
+      try { prod = JSON.parse(raw); } catch(e) {}
+    }
+
+    if (prod) {
+      document.title = prod.nombre + ' – UIDE Eats';
+      document.getElementById('prodNombre').textContent = prod.nombre;
+      document.getElementById('prodDesc').textContent = prod.desc || '';
+      precioBase = parseFloat(prod.precio) || 0;
+      document.getElementById('prodPrecio').textContent = '$' + precioBase.toFixed(2);
+      document.getElementById('totalPrecio').textContent = '$' + precioBase.toFixed(2);
+      document.getElementById('breadNombre').textContent = prod.nombre;
+      document.getElementById('breadRest').textContent = prod.rest || 'Restaurante';
+      document.getElementById('breadRest').href = prod.rest_url || 'restaurante.html';
+      document.getElementById('linkRest').textContent = (prod.rest || 'Restaurante') + ' →';
+      document.getElementById('linkRest').href = prod.rest_url || 'restaurante.html';
+      if (prod.img) {
+        document.getElementById('prodImg').src = prod.img;
+        document.getElementById('prodImg').alt = prod.nombre;
+      }
+    } else {
+      document.getElementById('prodNombre').textContent = 'Producto no encontrado';
+      document.getElementById('prodDesc').textContent = 'Vuelve al restaurante para seleccionar un producto.';
+    }
+
+    // Actualizar badge carrito
+    var carrito = getCarritoLocal();
+    var total = carrito.reduce(function(s, i) { return s + i.cantidad; }, 0);
+    document.getElementById('cartBadge').textContent = total;
+
+    // Login/perfil
+    var tok = localStorage.getItem('uide_token');
+    var btn = document.getElementById('btnLogin');
+    if (tok) { btn.textContent = 'Mi perfil'; btn.href = 'usuario.html'; }
+  })();
+
+  function cambiarCantidad(delta) {
+    var el = document.getElementById('qty');
+    var v = parseInt(el.textContent) + delta;
+    if (v < 1) v = 1;
+    if (v > 10) v = 10;
+    el.textContent = v;
+    document.getElementById('totalPrecio').textContent = '$' + (precioBase * v).toFixed(2);
+  }
+
+  function agregarAlCarrito() {
+    if (!prod) { alert('No hay producto seleccionado.'); return; }
+    var qty = parseInt(document.getElementById('qty').textContent);
+    var item_id = (parseInt(prod.rid)||0) * 1000 + Math.abs(prod.nombre.split('').reduce(function(a,c){return(a*31+c.charCodeAt(0))&0xffff;},0)) % 900;
+    for (var i = 0; i < qty; i++) {
+      agregarAlCarritoLocal({
+        item_id: item_id,
+        nombre: prod.nombre,
+        precio: precioBase,
+        restaurante_id: parseInt(prod.rid) || 0,
+        restaurante_nombre: prod.rest || 'Restaurante'
+      });
+    }
+    window.location.href = 'carrito.html';
+  }
+</script>
+</body>
+</html>

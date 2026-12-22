@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin – UIDE Eats</title>
+  <link rel="stylesheet" href="main.css"/>
+  <style>
+    body { background: var(--bg-alt); }
+    .admin-wrap { max-width: 1100px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+    .admin-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; }
+    .admin-header h1 { font-size:1.5rem; }
+    .tabs { display:flex; gap:.5rem; margin-bottom:1.5rem; }
+    .tab-btn { padding:.5rem 1.25rem; border-radius:var(--radius-full); border:1px solid var(--border);
+               background:var(--bg); cursor:pointer; font-weight:600; font-size:.875rem; }
+    .tab-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .tab-content { display:none; }
+    .tab-content.active { display:block; }
+    table { width:100%; border-collapse:collapse; background:var(--bg); border-radius:var(--radius); overflow:hidden; }
+    th { background:var(--bg-alt); padding:.75rem 1rem; text-align:left; font-size:.8125rem;
+         color:var(--text-muted); font-weight:600; border-bottom:1px solid var(--border); }
+    td { padding:.75rem 1rem; border-bottom:1px solid var(--border); font-size:.875rem; vertical-align:middle; }
+    tr:last-child td { border-bottom:none; }
+    tr:hover td { background:var(--bg-alt); }
+    .estado-select { border:1px solid var(--border); border-radius:var(--radius-sm); padding:.25rem .5rem;
+                     font-size:.8125rem; background:var(--bg); cursor:pointer; }
+    .btn-xs { padding:.25rem .625rem; font-size:.75rem; }
+    .badge-on  { background:#dcfce7; color:#166534; padding:.2rem .5rem; border-radius:var(--radius-full); font-size:.75rem; font-weight:700; }
+    .badge-off { background:#fee2e2; color:#991b1b; padding:.2rem .5rem; border-radius:var(--radius-full); font-size:.75rem; font-weight:700; }
+    .msg { padding:.75rem 1rem; border-radius:var(--radius-sm); margin-bottom:1rem; font-size:.875rem; }
+    .msg-ok  { background:#dcfce7; color:#166534; }
+    .msg-err { background:#fee2e2; color:#991b1b; }
+    .form-inline { display:flex; gap:.5rem; flex-wrap:wrap; align-items:flex-end; margin-bottom:1.5rem;
+                   background:var(--bg); padding:1rem; border-radius:var(--radius); }
+    .form-inline .form-group { display:flex; flex-direction:column; gap:.25rem; }
+    .form-inline label { font-size:.8rem; font-weight:600; color:var(--text-muted); }
+    .form-inline input, .form-inline select { border:1px solid var(--border); border-radius:var(--radius-sm);
+                                              padding:.4rem .625rem; font-size:.875rem; }
+    .login-box { max-width:380px; margin:6rem auto; background:var(--bg); padding:2rem; border-radius:var(--radius); }
+    .login-box h2 { margin-bottom:1.25rem; }
+    /* Tablas scrollables en mobile */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    @media (max-width: 640px) {
+      .admin-wrap { padding: 1.25rem 0.75rem 3rem; }
+      .admin-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+      .admin-header h1 { font-size: 1.2rem; }
+      .tabs { flex-wrap: wrap; gap: 0.375rem; }
+      .tab-btn { padding: .4rem .875rem; font-size: .8125rem; }
+      table { min-width: 560px; }
+      .form-inline { padding: 0.875rem; }
+      .form-inline .form-group { min-width: 120px; }
+      .login-box { margin: 3rem auto; padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="emoji">🎓</span>
+      <span>UIDE Eats</span>
+    </a>
+    <div style="font-weight:700;color:var(--primary);">Panel de Administración</div>
+    <div class="nav-actions">
+      <button class="btn btn-ghost btn-sm" onclick="salirAdmin()">Salir</button>
+    </div>
+  </div>
+</nav>
+
+<!-- LOGIN ADMIN -->
+<div id="admin-login" class="admin-wrap">
+  <div class="login-box card">
+    <h2>🔐 Acceso Admin</h2>
+    <div class="form-group" style="margin-bottom:1rem;">
+      <label class="form-label">Correo</label>
+      <input type="email" class="form-input" id="adm-email" placeholder="admin@uide-eats.test"/>
+    </div>
+    <div class="form-group" style="margin-bottom:1.25rem;">
+      <label class="form-label">Contraseña</label>
+      <input type="password" class="form-input" id="adm-pwd" placeholder="contraseña"/>
+    </div>
+    <div id="login-err" class="msg msg-err" style="display:none;"></div>
+    <button class="btn btn-primary btn-full" onclick="loginAdmin()">Ingresar al panel</button>
+  </div>
+</div>
+
+<!-- PANEL ADMIN -->
+<div id="admin-panel" class="admin-wrap" style="display:none;">
+
+  <div class="admin-header">
+    <h1>📊 Panel de Administración</h1>
+    <div style="font-size:.875rem;color:var(--text-muted);">UIDE Eats · Admin</div>
+  </div>
+
+  <div id="msg-global" style="display:none;"></div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('tiendas', this)">Tiendas</button>
+    <button class="tab-btn" onclick="switchTab('productos', this)">Productos</button>
+    <button class="tab-btn" onclick="switchTab('pedidos', this)">Pedidos</button>
+  </div>
+
+  <!-- TAB: TIENDAS -->
+  <div id="tab-tiendas" class="tab-content active">
+    <div class="table-wrap">
+    <table id="tabla-tiendas">
+      <thead>
+        <tr>
+          <th>ID</th><th>Nombre</th><th>Categoría</th><th>Zona</th><th>Estado</th><th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="body-tiendas"></tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- TAB: PRODUCTOS -->
+  <div id="tab-productos" class="tab-content">
+    <!-- Formulario nuevo producto -->
+    <div class="form-inline" id="form-nuevo-producto">
+      <div class="form-group">
+        <label>Tienda</label>
+        <select id="np-tienda" class="form-input"></select>
+      </div>
+      <div class="form-group">
+        <label>Nombre</label>
+        <input type="text" id="np-nombre" placeholder="Nombre del producto"/>
+      </div>
+      <div class="form-group">
+        <label>Precio ($)</label>
+        <input type="number" id="np-precio" step="0.01" min="0" placeholder="0.00" style="width:90px;"/>
+      </div>
+      <div class="form-group">
+        <label>Categoría</label>
+        <input type="text" id="np-categoria" placeholder="Ej: Hamburguesas"/>
+      </div>
+      <div class="form-group">
+        <label>URL Imagen (opcional)</label>
+        <input type="text" id="np-imagen" placeholder="https://..." style="width:220px;"/>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="agregarProducto()" style="align-self:flex-end;">+ Agregar</button>
+    </div>
+
+    <div class="form-group" style="margin-bottom:1rem;">
+      <label class="form-label">Filtrar por tienda</label>
+      <select id="filtro-tienda" class="form-input" style="width:auto;" onchange="cargarProductos()">
+        <option value="">Todas</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Tienda</th><th>Nombre</th><th>Precio</th><th>Categoría</th><th>Disponible</th><th>Acciones</th></tr>
+      </thead>
+      <tbody id="body-productos"></tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- TAB: PEDIDOS -->
+  <div id="tab-pedidos" class="tab-content">
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Usuario</th><th>Tienda</th><th>Productos</th><th>Total</th><th>Estado</th><th>Fecha</th><th>Acción</th></tr>
+      </thead>
+      <tbody id="body-pedidos"></tbody>
+    </table>
+    </div>
+  </div>
+
+</div><!-- /admin-panel -->
+
+<script src="api.js?v=5"></script>
+<script>
+  var ADM_TOKEN = null;
+  var ESTADOS_PEDIDO = ['solicitado', 'en preparación', 'en camino', 'entregado'];
+
+  // ── Login ─────────────────────────────────────────────────────
+  async function loginAdmin() {
+    var email = document.getElementById('adm-email').value.trim();
+    var pwd   = document.getElementById('adm-pwd').value;
+    var errEl = document.getElementById('login-err');
+    errEl.style.display = 'none';
+    try {
+      var resp = await apiFetch(API_BASE + '/api/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({ email: email, password: pwd }),
+      });
+      if (!resp.usuario || resp.usuario.rol_id !== 3) {
+        throw new Error('Acceso denegado. Esta cuenta no tiene permisos de administrador.');
+      }
+      ADM_TOKEN = resp.token;
+      setToken(resp.token);
+      setUsuario(resp.usuario);
+      document.getElementById('admin-login').style.display = 'none';
+      document.getElementById('admin-panel').style.display = '';
+      cargarTiendas();
+    } catch(e) {
+      errEl.textContent = '❌ ' + e.message;
+      errEl.style.display = 'block';
+    }
+  }
+
+  function salirAdmin() {
+    ADM_TOKEN = null;
+    logout();
+    document.getElementById('admin-login').style.display = '';
+    document.getElementById('admin-panel').style.display = 'none';
+  }
+
+  function showMsg(txt, ok) {
+    var el = document.getElementById('msg-global');
+    el.className = 'msg ' + (ok ? 'msg-ok' : 'msg-err');
+    el.textContent = txt;
+    el.style.display = 'block';
+    setTimeout(function() { el.style.display = 'none'; }, 3000);
+  }
+
+  function admFetch(url, opts) {
+    opts = opts || {};
+    opts.headers = opts.headers || {};
+    opts.headers['Authorization'] = 'Bearer ' + ADM_TOKEN;
+    opts.headers['Content-Type']  = 'application/json';
+    return fetch(url, opts).then(function(r) {
+      return r.json().then(function(d) {
+        if (!r.ok) throw new Error(d.detail || 'Error ' + r.status);
+        return d;
+      });
+    });
+  }
+
+  // ── Tabs ──────────────────────────────────────────────────────
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab-content').forEach(function(t) { t.classList.remove('active'); });
+    document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+    if (name === 'tiendas')   cargarTiendas();
+    if (name === 'productos') cargarProductos();
+    if (name === 'pedidos')   cargarPedidos();
+  }
+
+  // ── TIENDAS ───────────────────────────────────────────────────
+  async function cargarTiendas() {
+    var tbody = document.getElementById('body-tiendas');
+    try {
+      var tiendas = await admFetch(API_BASE + '/api/admin/tiendas');
+      tbody.innerHTML = '';
+      tiendas.forEach(function(t) {
+        var estadoBadge = t.activo
+          ? '<span class="badge-on">Activa</span>'
+          : '<span class="badge-off">Inactiva</span>';
+        tbody.innerHTML +=
+          '<tr id="trow-' + t.id + '">' +
+          '<td>' + t.id + '</td>' +
+          '<td><strong>' + (t.emoji||'') + ' ' + t.nombre + '</strong></td>' +
+          '<td>' + (t.categoria||'—') + '</td>' +
+          '<td>' + (t.zona||'—') + '</td>' +
+          '<td>' + estadoBadge + '</td>' +
+          '<td>' +
+            '<button class="btn btn-outline btn-xs" onclick="toggleTienda(' + t.id + ',' + t.activo + ')">' +
+              (t.activo ? 'Desactivar' : 'Activar') +
+            '</button>' +
+          '</td>' +
+          '</tr>';
+      });
+    } catch(e) { showMsg('Error cargando tiendas: ' + e.message, false); }
+  }
+
+  async function toggleTienda(id, activo) {
+    try {
+      await admFetch(API_BASE + '/api/admin/tiendas/' + id, {
+        method: 'PUT',
+        body: JSON.stringify({ activo: activo ? 0 : 1 }),
+      });
+      showMsg('Tienda actualizada ✓', true);
+      cargarTiendas();
+    } catch(e) { showMsg('Error: ' + e.message, false); }
+  }
+
+  // ── PRODUCTOS ─────────────────────────────────────────────────
+  var _tiendas = [];
+
+  async function cargarProductos() {
+    var tbody    = document.getElementById('body-productos');
+    var filtroEl = document.getElementById('filtro-tienda');
+    var npSelect = document.getElementById('np-tienda');
+
+    // Cargar lista de tiendas si no está cargada
+    if (_tiendas.length === 0) {
+      try {
+        _tiendas = await admFetch(API_BASE + '/api/admin/tiendas');
+        [filtroEl, npSelect].forEach(function(sel) {
+          var prev = sel.value;
+          // mantener opción vacía en filtro
+          if (sel === filtroEl) sel.innerHTML = '<option value="">Todas</option>';
+          else sel.innerHTML = '';
+          _tiendas.forEach(function(t) {
+            sel.innerHTML += '<option value="' + t.id + '">' + (t.emoji||'') + ' ' + t.nombre + '</option>';
+          });
+          sel.value = prev;
+        });
+      } catch(e) { showMsg('Error cargando tiendas: ' + e.message, false); return; }
+    }
+
+    var filtro = filtroEl.value ? '?tienda_id=' + filtroEl.value : '';
+    try {
+      var productos = await admFetch(API_BASE + '/api/admin/productos' + filtro);
+      tbody.innerHTML = '';
+      productos.forEach(function(p) {
+        var disp = p.disponible
+          ? '<span class="badge-on">Sí</span>'
+          : '<span class="badge-off">No</span>';
+        tbody.innerHTML +=
+          '<tr>' +
+          '<td>' + p.id + '</td>' +
+          '<td>' + (p.tienda_nombre||'—') + '</td>' +
+          '<td>' + p.nombre + '</td>' +
+          '<td>$' + parseFloat(p.precio).toFixed(2) + '</td>' +
+          '<td>' + (p.categoria||'—') + '</td>' +
+          '<td>' + disp + '</td>' +
+          '<td>' +
+            '<button class="btn btn-outline btn-xs" onclick="toggleProducto(' + p.id + ',' + p.disponible + ')">' +
+              (p.disponible ? 'Deshabilitar' : 'Habilitar') +
+            '</button>' +
+          '</td>' +
+          '</tr>';
+      });
+    } catch(e) { showMsg('Error cargando productos: ' + e.message, false); }
+  }
+
+  async function toggleProducto(id, disponible) {
+    try {
+      await admFetch(API_BASE + '/api/admin/productos/' + id, {
+        method: 'PUT',
+        body: JSON.stringify({ disponible: disponible ? 0 : 1 }),
+      });
+      showMsg('Producto actualizado ✓', true);
+      cargarProductos();
+    } catch(e) { showMsg('Error: ' + e.message, false); }
+  }
+
+  async function agregarProducto() {
+    var tiendaId   = document.getElementById('np-tienda').value;
+    var nombre     = document.getElementById('np-nombre').value.trim();
+    var precio     = parseFloat(document.getElementById('np-precio').value);
+    var categoria  = document.getElementById('np-categoria').value.trim();
+    var imagenUrl  = document.getElementById('np-imagen').value.trim() || null;
+    if (!tiendaId || !nombre || isNaN(precio) || precio <= 0) {
+      showMsg('Completa todos los campos', false);
+      return;
+    }
+    try {
+      await admFetch(API_BASE + '/api/admin/productos', {
+        method: 'POST',
+        body: JSON.stringify({ tienda_id: parseInt(tiendaId), nombre: nombre, precio: precio, categoria: categoria, imagen_url: imagenUrl }),
+      });
+      document.getElementById('np-nombre').value    = '';
+      document.getElementById('np-precio').value    = '';
+      document.getElementById('np-categoria').value = '';
+      document.getElementById('np-imagen').value    = '';
+      showMsg('Producto creado ✓', true);
+      cargarProductos();
+    } catch(e) { showMsg('Error: ' + e.message, false); }
+  }
+
+  // ── PEDIDOS ───────────────────────────────────────────────────
+  async function cargarPedidos() {
+    var tbody = document.getElementById('body-pedidos');
+    try {
+      var pedidos = await admFetch(API_BASE + '/api/admin/pedidos');
+      tbody.innerHTML = '';
+      pedidos.forEach(function(p) {
+        var itemsStr = (p.items || []).slice(0,2).map(function(i){ return i.cantidad+'× '+i.nombre; }).join(', ');
+        if ((p.items||[]).length > 2) itemsStr += '…';
+        var options = ESTADOS_PEDIDO.map(function(e) {
+          return '<option value="' + e + '"' + (p.estado === e ? ' selected' : '') + '>' + e + '</option>';
+        }).join('');
+        var fecha = p.fecha_creacion ? p.fecha_creacion.substring(0,16) : '—';
+        tbody.innerHTML +=
+          '<tr>' +
+          '<td>#' + p.id + '</td>' +
+          '<td>' + (p.usuario_nombre||'—') + '</td>' +
+          '<td>' + (p.tienda_emoji||'') + ' ' + (p.tienda_nombre||'—') + '</td>' +
+          '<td style="font-size:.8rem;color:var(--text-muted);">' + itemsStr + '</td>' +
+          '<td>$' + parseFloat(p.total).toFixed(2) + '</td>' +
+          '<td>' +
+            '<select class="estado-select" onchange="cambiarEstado(' + p.id + ', this.value)">' +
+              options +
+            '</select>' +
+          '</td>' +
+          '<td style="font-size:.8rem;color:var(--text-muted);">' + fecha + '</td>' +
+          '<td></td>' +
+          '</tr>';
+      });
+    } catch(e) { showMsg('Error cargando pedidos: ' + e.message, false); }
+  }
+
+  async function cambiarEstado(id, estado) {
+    try {
+      await admFetch(API_BASE + '/api/admin/pedidos/' + id + '/estado', {
+        method: 'PUT',
+        body: JSON.stringify({ estado: estado }),
+      });
+      showMsg('Estado actualizado a "' + estado + '" ✓', true);
+    } catch(e) { showMsg('Error: ' + e.message, false); cargarPedidos(); }
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    // Restaurar sesión si ya hay token de admin válido
+    var tok = getToken();
+    var u   = getUsuario();
+    if (tok && u && u.rol_id === 3) {
+      ADM_TOKEN = tok;
+      document.getElementById('admin-login').style.display = 'none';
+      document.getElementById('admin-panel').style.display = '';
+      cargarTiendas();
+    }
+    document.getElementById('adm-pwd').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') loginAdmin();
+    });
+  });
+</script>
+</body>
+</html>

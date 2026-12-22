@@ -1,0 +1,334 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mis pedidos – UIDE Eats</title>
+  <link rel="stylesheet" href="main.css"/>
+  <link rel="stylesheet" href="pedidos.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="emoji">🎓</span>
+      <span>UIDE Eats</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="pedido.html" class="active">Mis pedidos</a>
+    </div>
+    <div class="nav-actions">
+      <a href="carrito.html" class="icon-btn" title="Carrito">
+        🛒 <span class="cart-badge">0</span>
+      </a>
+      <a href="login.html" class="btn btn-primary btn-sm">Ingresar</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="container" style="padding-top:2rem;padding-bottom:3rem;">
+
+    <h1 style="margin-bottom:1.5rem;">Mis pedidos</h1>
+
+    <!-- Pedido activo (último pedido) -->
+    <div id="pedido-activo" style="display:none;margin-bottom:2rem;">
+      <div class="section-eyebrow" style="margin-bottom:.75rem;">Pedido en curso</div>
+
+      <div class="tracking-layout">
+        <!-- LEFT: Progress Tracker -->
+        <div>
+          <div class="progress-card">
+            <div class="progress-card-header">
+              <h3>Estado del pedido</h3>
+              <span class="badge badge-primary" id="estado-badge">Solicitado</span>
+            </div>
+
+            <div class="tracker-steps">
+
+              <div class="tracker-step" id="step-solicitado">
+                <div class="step-left">
+                  <div class="step-dot">1</div>
+                  <div class="step-line"></div>
+                </div>
+                <div class="step-content">
+                  <div class="step-title">Pedido solicitado</div>
+                  <div class="step-desc">Tu pedido fue recibido.</div>
+                </div>
+              </div>
+
+              <div class="tracker-step" id="step-preparacion">
+                <div class="step-left">
+                  <div class="step-dot">2</div>
+                  <div class="step-line"></div>
+                </div>
+                <div class="step-content">
+                  <div class="step-title">En preparación</div>
+                  <div class="step-desc">El restaurante está preparando tu pedido.</div>
+                </div>
+              </div>
+
+              <div class="tracker-step" id="step-camino">
+                <div class="step-left">
+                  <div class="step-dot">3</div>
+                  <div class="step-line"></div>
+                </div>
+                <div class="step-content">
+                  <div class="step-title">En camino</div>
+                  <div class="step-desc">Tu pedido está en camino.</div>
+                </div>
+              </div>
+
+              <div class="tracker-step" id="step-entregado">
+                <div class="step-left">
+                  <div class="step-dot">4</div>
+                </div>
+                <div class="step-content">
+                  <div class="step-title">Entregado</div>
+                  <div class="step-desc">¡Tu pedido fue entregado!</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Order Items -->
+        <div>
+          <div class="order-items-card">
+            <div class="order-items-header">
+              <h3>Detalle del pedido</h3>
+              <span class="badge badge-dark" id="tienda-badge">Restaurante</span>
+            </div>
+            <div id="items-activo">
+              <!-- Llenado por JS -->
+            </div>
+            <div class="order-items-footer">
+              <div class="order-items-total">
+                <span>Total</span>
+                <span class="total-v" id="total-activo">$0.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-body" style="margin-top:1rem;">
+            <div style="display:flex;flex-direction:column;gap:.75rem;">
+              <div>
+                <div style="font-weight:700;font-size:.875rem;">Dirección</div>
+                <div style="font-size:.8125rem;color:var(--text-muted);" id="dir-activo">Campus UIDE</div>
+              </div>
+              <div>
+                <div style="font-weight:700;font-size:.875rem;">Método de pago</div>
+                <div style="font-size:.8125rem;color:var(--text-muted);" id="pago-activo">Efectivo</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-body" id="card-pago-info" style="margin-top:1rem;display:none;">
+            <div style="font-weight:700;font-size:.875rem;margin-bottom:.75rem;">Cómo pagar</div>
+            <div style="display:flex;flex-direction:column;gap:.625rem;font-size:.8125rem;">
+              <div>💵 <strong>Efectivo</strong> — entrega en mano al repartidor al recibir el pedido</div>
+              <div id="fila-transferencia" style="display:none;">🏦 <strong>Transferencia</strong> — Cta. <span id="cuenta-activo" style="font-family:monospace;letter-spacing:.05em;font-weight:700;"></span> · Banco Pichincha</div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /tracking-layout -->
+    </div><!-- /pedido-activo -->
+
+    <!-- Sin sesión -->
+    <div id="no-sesion" style="display:none;text-align:center;padding:3rem 1rem;">
+      <div style="font-size:3rem;margin-bottom:1rem;">🔒</div>
+      <h3>Inicia sesión para ver tus pedidos</h3>
+      <p style="color:var(--text-muted);margin-bottom:1.5rem;">Necesitas una cuenta para ver tu historial de pedidos.</p>
+      <a href="login.html" class="btn btn-primary">Iniciar sesión</a>
+    </div>
+
+    <!-- Historial de pedidos -->
+    <div id="historial-section" style="display:none;">
+      <div class="section-eyebrow" style="margin-bottom:.75rem;">Historial de pedidos</div>
+      <div id="historial-lista">
+        <!-- Llenado por JS -->
+      </div>
+    </div>
+
+    <div id="sin-pedidos" style="display:none;text-align:center;padding:3rem 1rem;">
+      <div style="font-size:3rem;margin-bottom:1rem;">📦</div>
+      <h3>Aún no tienes pedidos</h3>
+      <p style="color:var(--text-muted);margin-bottom:1.5rem;">Realiza tu primer pedido en los restaurantes del campus.</p>
+      <a href="index.html" class="btn btn-primary">Explorar restaurantes</a>
+    </div>
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      © 2026 <span>UIDE Eats</span>. Proyecto Integrador – Quinto Nivel UIDE
+    </div>
+  </div>
+</footer>
+
+<script src="api.js?v=5"></script>
+<script>
+  var ESTADOS = ['solicitado', 'en preparación', 'en camino', 'entregado'];
+  var _pollTimer = null;
+  var STEP_IDS = ['step-solicitado', 'step-preparacion', 'step-camino', 'step-entregado'];
+
+  function pintarEstado(estado) {
+    var idx = ESTADOS.findIndex(function(e) { return e === estado; });
+    if (idx === -1) idx = 0;
+    STEP_IDS.forEach(function(sid, i) {
+      var el = document.getElementById(sid);
+      if (!el) return;
+      el.classList.remove('done', 'active', 'pending');
+      if (i < idx)       el.classList.add('done');
+      else if (i === idx) el.classList.add('active');
+      else                el.classList.add('pending');
+    });
+    var badge = document.getElementById('estado-badge');
+    if (badge) badge.textContent = estado.charAt(0).toUpperCase() + estado.slice(1);
+  }
+
+  function renderPedidoActivo(pedido) {
+    document.getElementById('pedido-activo').style.display = '';
+    pintarEstado(pedido.estado || 'solicitado');
+
+    var tiendaBadge = document.getElementById('tienda-badge');
+    if (tiendaBadge) tiendaBadge.textContent = (pedido.tienda_emoji || '🍽️') + ' ' + (pedido.tienda_nombre || 'Restaurante');
+
+    var itemsDiv = document.getElementById('items-activo');
+    if (itemsDiv && pedido.items) {
+      itemsDiv.innerHTML = '';
+      pedido.items.forEach(function(it) {
+        itemsDiv.innerHTML += '<div class="order-item-row">' +
+          '<div class="order-item-qty">' + it.cantidad + '</div>' +
+          '<div class="order-item-name">' + it.nombre + '</div>' +
+          '<div class="order-item-price">$' + (it.precio * it.cantidad).toFixed(2) + '</div>' +
+        '</div>';
+      });
+    }
+
+    var totalEl = document.getElementById('total-activo');
+    if (totalEl) totalEl.textContent = '$' + (pedido.total || 0).toFixed(2);
+
+    var dirEl = document.getElementById('dir-activo');
+    if (dirEl) dirEl.textContent = pedido.direccion_entrega || 'Campus UIDE';
+
+    var pagoEl = document.getElementById('pago-activo');
+    if (pagoEl) pagoEl.textContent = pedido.metodo_pago || 'Efectivo';
+
+    var cardPago = document.getElementById('card-pago-info');
+    var filaTrans = document.getElementById('fila-transferencia');
+    var cuentaEl = document.getElementById('cuenta-activo');
+    if (cardPago) {
+      if (pedido.estado !== 'entregado') {
+        cardPago.style.display = '';
+        if (pedido.tienda_cuenta && filaTrans && cuentaEl) {
+          filaTrans.style.display = '';
+          cuentaEl.textContent = pedido.tienda_cuenta;
+        }
+      } else {
+        cardPago.style.display = 'none';
+      }
+    }
+  }
+
+  function formatFecha(str) {
+    if (!str) return '';
+    var d = new Date(str.replace(' ', 'T'));
+    if (isNaN(d)) return str;
+    return d.toLocaleDateString('es-EC', { day:'2-digit', month:'short', year:'numeric' }) +
+           ' ' + d.toLocaleTimeString('es-EC', { hour:'2-digit', minute:'2-digit' });
+  }
+
+  var ESTADO_COLOR = {
+    'solicitado':    'badge-warning',
+    'en preparación':'badge-primary',
+    'en camino':     'badge-primary',
+    'entregado':     'badge-success',
+  };
+
+  function renderHistorial(pedidos) {
+    var section = document.getElementById('historial-section');
+    var lista   = document.getElementById('historial-lista');
+    if (!pedidos || pedidos.length === 0) {
+      document.getElementById('sin-pedidos').style.display = '';
+      return;
+    }
+    section.style.display = '';
+    lista.innerHTML = '';
+    pedidos.forEach(function(p) {
+      var colorClass = ESTADO_COLOR[p.estado] || 'badge-dark';
+      var itemsResumen = (p.items || []).map(function(i) { return i.cantidad + 'x ' + i.nombre; }).join(', ');
+      lista.innerHTML += '<div class="card card-body" style="margin-bottom:1rem;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem;">' +
+          '<div>' +
+            '<div style="font-weight:700;margin-bottom:.25rem;">' + (p.tienda_emoji||'🍽️') + ' ' + (p.tienda_nombre||'Restaurante') + '</div>' +
+            '<div style="font-size:.8125rem;color:var(--text-muted);">' + formatFecha(p.fecha_creacion) + '</div>' +
+          '</div>' +
+          '<span class="badge ' + colorClass + '">' + (p.estado||'solicitado') + '</span>' +
+        '</div>' +
+        '<div style="font-size:.875rem;margin:.75rem 0;color:var(--text-muted);">' + (itemsResumen || '—') + '</div>' +
+        '<div style="font-weight:700;">Total: $' + (p.total||0).toFixed(2) + '</div>' +
+      '</div>';
+    });
+  }
+
+  async function cargarPedidos() {
+    var usuario = getUsuario();
+    if (!usuario) {
+      document.getElementById('no-sesion').style.display = '';
+      return;
+    }
+
+    var urlId = new URLSearchParams(window.location.search).get('id');
+    if (urlId) {
+      // Pedido específico por URL — mostrar tracker
+      try {
+        var pedidoEsp = await apiGetPedido(parseInt(urlId));
+        renderPedidoActivo(pedidoEsp);
+        if (pedidoEsp.estado !== 'entregado' && !_pollTimer) {
+          _pollTimer = setInterval(cargarPedidos, 20000);
+        }
+      } catch(e) { /* ignorar */ }
+      // NO return — caer al historial para mostrarlo también
+    } else {
+      // Sin URL: usar localStorage para el tracker activo
+      var ultimo = getUltimoPedido();
+      if (ultimo && ultimo.pedido) {
+        renderPedidoActivo(ultimo.pedido);
+        try {
+          var pedidoActualizado = await apiGetPedido(ultimo.pedido.id);
+          renderPedidoActivo(pedidoActualizado);
+          ultimo.pedido = pedidoActualizado;
+          guardarUltimoPedido(ultimo);
+          if (_pollTimer) { clearInterval(_pollTimer); _pollTimer = null; }
+          if (pedidoActualizado.estado !== 'entregado') {
+            _pollTimer = setInterval(cargarPedidos, 20000);
+          }
+        } catch(e) { /* seguir con datos locales */ }
+      }
+    }
+
+    // Siempre cargar historial completo
+    try {
+      var resp = await apiGetMisPedidos(usuario.id);
+      var pedidos = (resp.pedidos || []).filter(function(p) { return p != null; });
+      renderHistorial(pedidos);
+    } catch(e) {
+      if (document.getElementById('pedido-activo').style.display === 'none') {
+        document.getElementById('sin-pedidos').style.display = '';
+      }
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', cargarPedidos);
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cargo – UIDE Eats</title>
+  <link rel="stylesheet" href="main.css"/>
+  <link rel="stylesheet" href="restaurante.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="emoji">🎓</span>
+      <span>UIDE Eats</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="restaurante.html" class="active">Restaurantes</a>
+      <a href="pedido.html">Mis pedidos</a>
+    </div>
+    <div class="nav-search">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Buscar en el menú..."/>
+    </div>
+    <div class="nav-actions">
+      <a href="carrito.html" class="icon-btn" title="Carrito">
+        🛒 <span class="cart-badge">3</span>
+      </a>
+      <a href="usuario.html" class="icon-btn" title="Perfil">👤</a>
+      <a href="login.html" class="btn btn-primary btn-sm">Ingresar</a>
+    </div>
+  </div>
+</nav>
+
+<!-- RESTAURANT HERO -->
+<div class="rest-hero">
+  <img src="https://picsum.photos/seed/cargo-hero/1200/400" alt="Cargo"/>
+  <div class="rest-hero-overlay"></div>
+  <div class="rest-hero-content">
+    <div class="rest-hero-inner">
+      <div class="rest-logo-big">🍔</div>
+      <div class="rest-hero-text">
+        <h1>Cargo</h1>
+        <div class="rest-hero-meta">
+          <div class="rating">
+            <span class="stars">★★★★★</span>
+            <span class="rating-num" style="color:white;">4.5</span>
+            <span class="rating-count" style="color:rgba(255,255,255,0.6);">(124 reseñas)</span>
+          </div>
+          <div class="meta-item"><span>🍔</span> Comida Rápida · Hamburguesas · Pizzas · Papas · Arepas</div>
+          <div class="meta-item"><span>⏱</span> 5–10 min</div>
+          <div class="meta-item"><span>🚚</span> Envío $1.00</div>
+          <div class="meta-item"><span>📍</span> Zona Food Trucks – Campus UIDE</div>
+          <span class="badge badge-warning">💰 Desde $1.00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STICKY INFO BAR -->
+<div class="rest-info-bar">
+  <div class="rest-info-inner">
+    <div class="info-stat"><span class="icon">⏱</span> <strong>20–30</strong><span>min</span></div>
+    <div class="info-divider"></div>
+    <div class="info-stat"><span class="icon">🚚</span> <strong>$1.00</strong><span>envío</span></div>
+    <div class="info-divider"></div>
+    <div class="info-stat"><span class="icon">🛒</span> <strong>$1.00</strong><span>mínimo</span></div>
+    <div class="info-divider"></div>
+    <div class="info-stat"><span class="icon">⭐</span> <strong>4.5</strong><span>calificación</span></div>
+    <div class="info-divider"></div>
+    <div class="info-stat"><span class="icon">🕐</span> <strong>Abierto</strong><span>hasta las 20:00</span></div>
+    <div class="info-divider"></div>
+    <a href="#info" style="color:var(--primary);font-size:0.875rem;font-weight:600;white-space:nowrap;">Ver información →</a>
+  </div>
+</div>
+
+<main>
+  <div class="container">
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb" style="margin-top:1.5rem;">
+      <a href="index.html">Inicio</a>
+      <span class="sep">›</span>
+      <a href="index.html">Restaurantes</a>
+      <span class="sep">›</span>
+      <span>Cargo</span>
+    </div>
+
+    <!-- MENU LAYOUT -->
+    <div class="menu-layout">
+
+      <!-- SIDEBAR -->
+      <aside class="menu-sidebar">
+        <div class="sidebar-title">Categorías</div>
+        <nav class="sidebar-nav"></nav>
+
+        <div style="margin-top:1.5rem;">
+          <div class="rest-about" id="info">
+            <h3>Información</h3>
+            <div class="rest-about-grid">
+              <div class="about-item">
+                <span class="ai">📍</span>
+                <div>
+                  <strong>Dirección</strong>
+                  <span>Zona Food Trucks – Campus UIDE</span>
+                </div>
+              </div>
+              <div class="about-item">
+                <span class="ai">🕐</span>
+                <div>
+                  <strong>Horario</strong>
+                  <span>08:00 – 18:00</span>
+                </div>
+              </div>
+              <div class="about-item">
+                <span class="ai">💰</span>
+                <div>
+                  <strong>Precios</strong>
+                  <span>$1.00 – $6.00</span>
+                </div>
+              </div>
+              <div class="about-item">
+                <span class="ai">💳</span>
+                <div>
+                  <strong>Pagos</strong>
+                  <span>Efectivo</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MENU CONTENT -->
+      <div class="menu-content">
+
+        <!-- Promo alert -->
+        <div class="alert alert-warning" style="margin-bottom:1.5rem;">
+          <span class="alert-icon">💰</span>
+          <span>Food truck al aire libre — precios estudiantiles desde <strong>$1.00</strong>. ¡Lo más económico del campus!</span>
+        </div>
+
+        <div id="menu-sections"></div>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div style="text-align:center;padding:1.5rem 0 .5rem;">
+      <div class="nav-logo" style="justify-content:center;margin-bottom:.5rem;"><span class="emoji">🎓</span><span>UIDE Eats</span></div>
+      <p style="color:var(--text-muted);font-size:.9rem;">La plataforma de delivery universitaria de la UIDE.</p>
+    </div>
+    <div class="footer-bottom">Plataforma realizada para el proyecto integrador — Quinto Nivel</div>
+  </div>
+</footer>
+<script src="api.js?v=5"></script>
+<script>window.REST_ID = 1; window.REST_NOMBRE = 'Cargo'; window.REST_PAGE = 'restaurante.html';</script>
+<script src="restaurante.js?v=6"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crear cuenta – UIDE Eats</title>
+  <link rel="stylesheet" href="main.css"/>
+  <link rel="stylesheet" href="login.css"/>
+</head>
+<body>
+
+<div class="auth-page">
+
+  <!-- VISUAL -->
+  <div class="auth-visual register-visual">
+    <div class="auth-visual-content animate-fade-up">
+      <div class="auth-visual-logo">🎉</div>
+      <h2>Únete a UIDE Eats</h2>
+      <p>Crea tu cuenta y empieza a pedir en los 5 restaurantes del campus UIDE.</p>
+      <div class="auth-visual-cards">
+        <div class="auth-mini-card">
+          <span class="mc-icon">📦</span>
+          <div class="mc-text">
+            <strong>Historial de pedidos</strong>
+            <span>Revisa todos tus pedidos anteriores</span>
+          </div>
+        </div>
+        <div class="auth-mini-card">
+          <span class="mc-icon">🏪</span>
+          <div class="mc-text">
+            <strong>5 restaurantes</strong>
+            <span>Cargo, Hanaska, El College, Piedra Negra, El Capi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM SIDE -->
+  <div class="auth-form-side">
+    <div class="auth-box animate-fade-up">
+
+      <div class="auth-header">
+        <a href="login.html" class="back-link">← Ya tengo cuenta</a>
+        <h1>Crea tu cuenta</h1>
+        <p>Rápido y sin complicaciones.</p>
+      </div>
+
+      <form class="auth-form" id="reg-form" onsubmit="handleRegister(event)">
+
+        <!-- SELECTOR DE ROL -->
+        <div class="form-group">
+          <label class="form-label">¿Cómo quieres usar UIDE Eats?</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-top:0.25rem;">
+            <label id="lbl-cliente" onclick="setRol(1)" style="cursor:pointer;border:2px solid var(--primary);border-radius:0.75rem;padding:0.75rem;text-align:center;background:var(--primary);color:#fff;transition:all .2s;">
+              <div style="font-size:1.5rem;">🛒</div>
+              <strong>Cliente</strong>
+              <div style="font-size:0.75rem;opacity:0.85;">Pedir comida</div>
+            </label>
+            <label id="lbl-repartidor" onclick="setRol(2)" style="cursor:pointer;border:2px solid #e5e7eb;border-radius:0.75rem;padding:0.75rem;text-align:center;background:#fff;transition:all .2s;">
+              <div style="font-size:1.5rem;">🛵</div>
+              <strong>Repartidor</strong>
+              <div style="font-size:0.75rem;color:#6b7280;">Trabajar en horas libres</div>
+            </label>
+          </div>
+          <input type="hidden" id="reg-rol" value="1"/>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Nombre completo</label>
+          <div class="input-group">
+            <span class="input-icon">👤</span>
+            <input type="text" class="form-input" id="reg-nombre" placeholder="Juan Pérez" required/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Correo electrónico</label>
+          <div class="input-group">
+            <span class="input-icon">✉️</span>
+            <input type="email" class="form-input" id="reg-email" placeholder="tu@email.com" required/>
+          </div>
+        </div>
+
+        <!-- CÉDULA (solo para repartidores) -->
+        <div class="form-group" id="grupo-cedula" style="display:none;">
+          <label class="form-label">Cédula de identidad</label>
+          <div class="input-group">
+            <span class="input-icon">🪪</span>
+            <input type="text" class="form-input" id="reg-cedula" placeholder="1712345678" maxlength="10" pattern="\d{10}"/>
+          </div>
+          <span style="font-size:0.75rem;color:#6b7280;margin-top:0.25rem;display:block;">10 dígitos — necesaria para verificar que eres estudiante UIDE</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Contraseña</label>
+          <div class="input-group">
+            <span class="input-icon">🔒</span>
+            <input type="password" class="form-input" id="reg-pwd" placeholder="Mínimo 6 caracteres" required minlength="6"/>
+          </div>
+        </div>
+        <div id="reg-error" class="alert alert-error" style="display:none"></div>
+        <button type="submit" class="btn btn-primary btn-full btn-lg" id="reg-btn">
+          🎉 Crear cuenta
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        ¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="api.js?v=5"></script>
+<script>
+  function setRol(rol) {
+    document.getElementById('reg-rol').value = rol;
+    var lblC = document.getElementById('lbl-cliente');
+    var lblR = document.getElementById('lbl-repartidor');
+    var grupoC = document.getElementById('grupo-cedula');
+    var cedula = document.getElementById('reg-cedula');
+    if (rol === 1) {
+      lblC.style.cssText = 'cursor:pointer;border:2px solid var(--primary);border-radius:0.75rem;padding:0.75rem;text-align:center;background:var(--primary);color:#fff;transition:all .2s;';
+      lblR.style.cssText = 'cursor:pointer;border:2px solid #e5e7eb;border-radius:0.75rem;padding:0.75rem;text-align:center;background:#fff;transition:all .2s;';
+      grupoC.style.display = 'none';
+      cedula.required = false;
+    } else {
+      lblR.style.cssText = 'cursor:pointer;border:2px solid var(--primary);border-radius:0.75rem;padding:0.75rem;text-align:center;background:var(--primary);color:#fff;transition:all .2s;';
+      lblC.style.cssText = 'cursor:pointer;border:2px solid #e5e7eb;border-radius:0.75rem;padding:0.75rem;text-align:center;background:#fff;transition:all .2s;';
+      grupoC.style.display = '';
+      cedula.required = true;
+    }
+  }
+
+  async function handleRegister(e) {
+    e.preventDefault();
+    var btn    = document.getElementById('reg-btn');
+    var errDiv = document.getElementById('reg-error');
+    var nombre = document.getElementById('reg-nombre').value.trim();
+    var email  = document.getElementById('reg-email').value.trim();
+    var pwd    = document.getElementById('reg-pwd').value;
+    var rol    = parseInt(document.getElementById('reg-rol').value);
+    var cedula = document.getElementById('reg-cedula').value.trim();
+
+    if (rol === 2 && cedula.length !== 10) {
+      errDiv.textContent = '❌ La cédula debe tener exactamente 10 dígitos';
+      errDiv.style.display = 'flex';
+      return;
+    }
+
+    errDiv.style.display = 'none';
+    btn.textContent = 'Creando cuenta...';
+    btn.disabled = true;
+
+    try {
+      await apiRegister(nombre, email, pwd, rol, rol === 2 ? cedula : null);
+      if (rol === 2) {
+        window.location.href = 'repartidor.html';
+      } else {
+        window.location.href = 'index.html';
+      }
+    } catch (err) {
+      errDiv.textContent = '❌ ' + err.message;
+      errDiv.style.display = 'flex';
+      btn.textContent = '🎉 Crear cuenta';
+      btn.disabled = false;
+    }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carrito – UIDE Eats</title>
+  <link rel="stylesheet" href="main.css"/>
+  <link rel="stylesheet" href="carrito.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="emoji">🎓</span>
+      <span>UIDE Eats</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="pedido.html">Mis pedidos</a>
+    </div>
+    <div class="nav-actions">
+      <a href="carrito.html" class="icon-btn active" title="Carrito">
+        🛒 <span class="cart-badge">0</span>
+      </a>
+      <a href="login.html" class="btn btn-primary btn-sm">Ingresar</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="breadcrumb" style="padding-top:1.5rem; margin-bottom:0;">
+      <a href="index.html">Inicio</a>
+      <span class="sep">›</span>
+      <span>Carrito de compras</span>
+    </div>
+
+    <div class="cart-layout">
+
+      <!-- LEFT: Cart Items -->
+      <div class="cart-main">
+        <div class="cart-header">
+          <div>
+            <h1>Tu carrito</h1>
+            <span class="cart-count-label" id="cart-count-label">0 productos</span>
+          </div>
+          <button class="clear-btn" onclick="if(confirm('¿Vaciar el carrito?')){ vaciarCarritoLocal(); renderCarrito(); }">
+            🗑 Vaciar carrito
+          </button>
+        </div>
+
+        <div class="cart-store-group">
+          <div class="store-group-header">
+            <span class="store-name" id="store-name">Restaurante</span>
+            <span class="store-items" id="store-items">0 productos</span>
+          </div>
+          <div class="cart-items-list" id="cart-items-list">
+            <!-- Renderizado por JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Order Summary -->
+      <div class="order-summary" id="order-summary">
+        <div class="summary-card">
+          <div class="summary-card-header">
+            <h2>Resumen del pedido</h2>
+          </div>
+          <div class="summary-card-body">
+
+            <div class="price-breakdown">
+              <div class="price-line">
+                <span class="label">Subtotal</span>
+                <span class="value" id="subtotal">$0.00</span>
+              </div>
+              <div class="price-line">
+                <span class="label">Envío</span>
+                <span class="value">$1.00</span>
+              </div>
+            </div>
+
+            <div class="price-total">
+              <span class="label">Total a pagar</span>
+              <span class="value" id="totalFinal">$0.00</span>
+            </div>
+
+            <!-- Ubicación de entrega -->
+            <div class="delivery-address" style="flex-direction:column;align-items:flex-start;gap:.6rem;">
+              <div style="display:flex;align-items:center;gap:.5rem;">
+                <span class="addr-icon">📍</span>
+                <strong style="font-size:.875rem;">Ubicación de entrega</strong>
+              </div>
+              <div style="display:flex;gap:.5rem;width:100%;">
+                <select id="edificio-select" class="form-input" style="font-size:.82rem;padding:.35rem .5rem;flex:2;">
+                  <option value="">-- Edificio / Lugar --</option>
+                  <option value="Zona Food Trucks">Zona Food Trucks</option>
+                  <option value="Automotriz">Automotriz</option>
+                  <option value="Edificio Gastronomía">Edificio Gastronomía</option>
+                  <option value="Coliseo">Coliseo</option>
+                  <option value="Biblioteca">Biblioteca</option>
+                  <option value="Canchas Deportivas">Canchas Deportivas</option>
+                  <option value="Parqueadero Medicina">Parqueadero Medicina</option>
+                  <option value="Edificio Medicina">Edificio Medicina</option>
+                  <option value="Parqueadero Aulas">Parqueadero Aulas</option>
+                  <option value="Visera">Visera</option>
+                  <option value="Edificio Administrativo">Edificio Administrativo</option>
+                  <option value="Gimnasio">Gimnasio</option>
+                  <option value="Residencias">Residencias</option>
+                </select>
+                <select id="piso-select" class="form-input" style="font-size:.82rem;padding:.35rem .5rem;flex:1;">
+                  <option value="">-- Piso --</option>
+                  <option value="Subsuelo 1">Subsuelo 1</option>
+                  <option value="Subsuelo 2">Subsuelo 2</option>
+                  <option value="Planta Baja">Planta Baja</option>
+                  <option value="Piso 1">Piso 1</option>
+                  <option value="Piso 2">Piso 2</option>
+                  <option value="Piso 3">Piso 3</option>
+                </select>
+              </div>
+              <input type="text" id="aula-input" class="form-input" placeholder="Aula o laboratorio (ej: Aula 204, Lab 3...)" style="font-size:.82rem;padding:.35rem .5rem;width:100%;box-sizing:border-box;"/>
+              <div id="ubicacion-error" style="display:none;color:#c1121f;font-size:.8rem;">⚠ Selecciona el edificio y el piso</div>
+            </div>
+
+            <!-- Notes -->
+            <div class="form-group" style="margin-top:1rem;">
+              <label class="form-label" style="font-size:.85rem;">Notas (opcional)</label>
+              <input type="text" id="notas-input" class="form-input" placeholder="Instrucciones especiales..." style="font-size:.85rem;padding:.4rem .75rem;"/>
+            </div>
+
+            <!-- Payment -->
+            <div class="payment-methods">
+              <h4>Método de pago</h4>
+              <div class="payment-options">
+                <div class="pay-opt selected" onclick="selectPay(this)">
+                  <span class="pay-icon">💵</span>
+                  <span>Efectivo</span>
+                </div>
+                <div class="pay-opt" onclick="selectPay(this)">
+                  <span class="pay-icon">📱</span>
+                  <span>Transfer.</span>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-full btn-lg" id="confirm-btn" onclick="confirmarPedido()">
+              Confirmar pedido — $0.00 →
+            </button>
+
+            <div id="pedido-error" class="alert alert-error" style="display:none;margin-top:.75rem;"></div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      © 2026 <span>UIDE Eats</span>. Proyecto Integrador – Quinto Nivel UIDE
+    </div>
+  </div>
+</footer>
+
+<script src="api.js?v=5"></script>
+<script>
+  var items = {};
+
+  function getCartImg(nombre) {
+    var n = (nombre || '').toLowerCase();
+    if (n.indexOf('pizza')       !== -1) return 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=200&h=200&fit=crop&auto=format';
+    if (n.indexOf('papa')        !== -1) return 'https://images.unsplash.com/photo-1573080496219-bb964701c2b4?w=200&h=200&fit=crop&auto=format';
+    if (n.indexOf('café')        !== -1) return 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=200&h=200&fit=crop&auto=format';
+    if (n.indexOf('cafe')        !== -1) return 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=200&h=200&fit=crop&auto=format';
+    if (n.indexOf('té')          !== -1) return 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=200&h=200&fit=crop&auto=format';
+    if (n.indexOf('humita')      !== -1) return 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=200&h=200&fit=crop&auto=format';
+    if (n.indexOf('tamal')       !== -1) return 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=200&h=200&fit=crop&auto=format';
+    if (n.indexOf('desayuno')    !== -1) return 'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=200&h=200&fit=crop&auto=format';
+    if (n.indexOf('almuerzo')    !== -1) return 'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=200&h=200&fit=crop&auto=format';
+    if (n.indexOf('gordo')       !== -1) return 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200&h=200&fit=crop&auto=format';
+    if (n.indexOf('arepa')       !== -1) return 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200&h=200&fit=crop&auto=format';
+    if (n.indexOf('bollo')       !== -1) return 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200&h=200&fit=crop&auto=format';
+    if (n.indexOf('hamburguesa') !== -1) return 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200&h=200&fit=crop&auto=format';
+    return 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200&h=200&fit=crop&auto=format';
+  }
+
+  function renderCarrito() {
+    var carrito = getCarritoLocal();
+    var lista    = document.getElementById('cart-items-list');
+    var summary  = document.getElementById('order-summary');
+
+    if (carrito.length === 0) {
+      lista.innerHTML = '<div style="text-align:center;padding:3rem 1rem;">' +
+        '<div style="font-size:3.5rem;margin-bottom:1rem;">🛒</div>' +
+        '<h3 style="margin-bottom:.5rem;">Tu carrito está vacío</h3>' +
+        '<p style="color:var(--text-muted);margin-bottom:1.5rem;">Explora los restaurantes y agrega productos</p>' +
+        '<a href="index.html" class="btn btn-primary">Ver restaurantes</a></div>';
+      if (summary) summary.style.display = 'none';
+      document.getElementById('cart-count-label').textContent = '0 productos';
+      return;
+    }
+
+    if (summary) summary.style.display = '';
+    items = {};
+    carrito.forEach(function(item, idx) {
+      var key = 'item' + idx;
+      items[key] = { price: item.precio, qty: item.cantidad, item_id: item.item_id,
+                     nombre: item.nombre, restaurante_id: item.restaurante_id,
+                     restaurante_nombre: item.restaurante_nombre };
+    });
+
+    var restNombre = carrito[0].restaurante_nombre || 'Restaurante';
+    document.getElementById('store-name').textContent = restNombre;
+
+    var total = carrito.reduce(function(s, i) { return s + i.cantidad; }, 0);
+    document.getElementById('cart-count-label').textContent = total + ' producto' + (total !== 1 ? 's' : '') + ' de ' + restNombre;
+    document.getElementById('store-items').textContent = total + ' producto' + (total !== 1 ? 's' : '');
+
+    lista.innerHTML = '';
+    Object.keys(items).forEach(function(key) {
+      var it = items[key];
+      lista.innerHTML += '<div class="cart-item" id="' + key + '">' +
+        '<div class="cart-item-info">' +
+          '<div class="cart-item-name">' + it.nombre + '</div>' +
+          '<div class="cart-item-mods">' + it.restaurante_nombre + '</div>' +
+          '<div class="cart-item-row"><div class="cart-item-actions">' +
+            '<div class="qty-control">' +
+              '<button class="qty-btn" onclick="updateItem(\'' + key + '\',-1)">−</button>' +
+              '<span class="qty-val" id="' + key + '-qty">' + it.qty + '</span>' +
+              '<button class="qty-btn" onclick="updateItem(\'' + key + '\',1)">+</button>' +
+            '</div>' +
+            '<button class="remove-btn" onclick="removeItem(\'' + key + '\')" title="Eliminar">🗑</button>' +
+          '</div></div>' +
+        '</div>' +
+        '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:.25rem;">' +
+          '<div class="cart-item-price" id="' + key + '-price">$' + (it.price * it.qty).toFixed(2) + '</div>' +
+          '<div class="item-unit-price">$' + it.price.toFixed(2) + ' c/u</div>' +
+        '</div>' +
+      '</div>';
+    });
+    recalc();
+  }
+
+  function updateItem(id, delta) {
+    var item = items[id];
+    if (!item) return;
+    item.qty = Math.max(0, item.qty + delta);
+    if (item.qty === 0) { removeItem(id); return; }
+    document.getElementById(id + '-qty').textContent = item.qty;
+    document.getElementById(id + '-price').textContent = '$' + (item.price * item.qty).toFixed(2);
+    var carrito = getCarritoLocal();
+    var idx = carrito.findIndex(function(i) { return i.item_id === item.item_id; });
+    if (idx >= 0) { carrito[idx].cantidad = item.qty; setCarritoLocal(carrito); }
+    recalc();
+  }
+
+  function removeItem(id) {
+    var el = document.getElementById(id);
+    if (el) { el.style.opacity = '0'; el.style.transition = '0.3s'; setTimeout(function() { el.remove(); }, 300); }
+    var item = items[id];
+    if (item) { eliminarDelCarritoLocal(item.item_id); }
+    delete items[id];
+    var badge = document.querySelector('.cart-badge');
+    if (badge) badge.textContent = Object.values(items).reduce(function(s,i){return s+i.qty;},0);
+    recalc();
+  }
+
+  function recalc() {
+    var sub = 0;
+    Object.values(items).forEach(function(i) { sub += i.price * i.qty; });
+    var total = sub + 1.00;
+    document.getElementById('subtotal').textContent = '$' + sub.toFixed(2);
+    document.getElementById('totalFinal').textContent = '$' + total.toFixed(2);
+    document.getElementById('confirm-btn').textContent = 'Confirmar pedido — $' + total.toFixed(2) + ' →';
+  }
+
+  function selectPay(el) {
+    document.querySelectorAll('.pay-opt').forEach(function(p) { p.classList.remove('selected'); });
+    el.classList.add('selected');
+  }
+
+  async function confirmarPedido() {
+    var usuario = getUsuario();
+    if (!usuario) {
+      alert('Debes iniciar sesión para confirmar el pedido');
+      window.location = 'login.html';
+      return;
+    }
+    var carrito = getCarritoLocal();
+    if (carrito.length === 0) { alert('El carrito está vacío'); return; }
+
+    var errDiv = document.getElementById('pedido-error');
+    var btn    = document.getElementById('confirm-btn');
+    errDiv.style.display = 'none';
+    btn.disabled = true;
+    btn.textContent = 'Confirmando...';
+
+    var restIds = carrito.map(function(i){ return i.restaurante_id; }).filter(function(v,i,a){ return a.indexOf(v)===i; });
+    if (restIds.length > 1) {
+      errDiv.textContent = '⚠ El carrito tiene productos de distintos restaurantes. Vacíalo y pide de un solo restaurante.';
+      errDiv.style.display = 'flex';
+      btn.disabled = false;
+      recalc();
+      return;
+    }
+
+    var apiItems = carrito.map(function(i) {
+      return { nombre: i.nombre, precio: i.precio, cantidad: i.cantidad,
+               restaurante_id: i.restaurante_id, restaurante_nombre: i.restaurante_nombre };
+    });
+    var payOpt    = document.querySelector('.pay-opt.selected span:last-child');
+    var _payText  = payOpt ? payOpt.textContent.trim().toLowerCase() : 'efectivo';
+    var metodoPago = { 'efectivo': 'efectivo', 'transfer.': 'transferencia' }[_payText] || _payText;
+    var edificio   = document.getElementById('edificio-select').value;
+    var piso       = document.getElementById('piso-select').value;
+    var aula       = document.getElementById('aula-input').value.trim();
+    var errUbic    = document.getElementById('ubicacion-error');
+    if (!edificio || !piso) {
+      errUbic.style.display = 'block';
+      btn.disabled = false;
+      recalc();
+      return;
+    }
+    errUbic.style.display = 'none';
+    var direccion  = edificio + ' – ' + piso + (aula ? ' – ' + aula : '');
+    var notas      = document.getElementById('notas-input').value.trim() || null;
+
+    try {
+      var resp = await apiCrearPedido(usuario.id, apiItems, metodoPago, direccion, notas);
+      guardarUltimoPedido(resp);
+      vaciarCarritoLocal();
+      window.location.href = 'pedido.html';
+    } catch (err) {
+      errDiv.textContent = '❌ ' + err.message;
+      errDiv.style.display = 'flex';
+      btn.disabled = false;
+      recalc();
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', renderCarrito);
+</script>
+</body>
+</html>

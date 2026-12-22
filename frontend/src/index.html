@@ -1,0 +1,311 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UIDE Eats – Delivery Universitario</title>
+  <link rel="stylesheet" href="main.css"/>
+  <link rel="stylesheet" href="index.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="emoji">🎓</span>
+      <span>UIDE Eats</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Inicio</a>
+      <a href="pedido.html">Mis pedidos</a>
+    </div>
+    <div class="nav-search">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="nav-search-input" placeholder="Buscar restaurante..." oninput="filtrarRestaurantes(this.value)"/>
+    </div>
+    <div class="nav-actions">
+      <a href="carrito.html" class="icon-btn" title="Carrito">
+        🛒 <span class="cart-badge">0</span>
+      </a>
+      <a href="login.html" class="btn btn-primary btn-sm">Ingresar</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grain"></div>
+    <div class="container">
+      <div class="hero-content animate-fade-up">
+        <div class="hero-badge">Entrega en 20–40 min dentro del campus</div>
+        <h1>Tu comida favorita,<br/><span>directo en la UIDE</span></h1>
+        <p>Explora los 5 restaurantes de tu universidad. Pide y disfruta sin salir del campus.</p>
+        <div class="hero-search">
+          <input type="text" id="hero-input" placeholder="¿Qué se te antoja hoy?"/>
+          <button class="btn btn-primary" onclick="buscarHero()">Buscar</button>
+        </div>
+        <div id="hero-results" style="display:none;background:#fff;border-radius:12px;margin-top:.75rem;max-height:320px;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,0.18);text-align:left;"></div>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>5</strong><span>Restaurantes</span></div>
+          <div class="hero-stat"><strong>40+</strong><span>Platos</span></div>
+          <div class="hero-stat"><strong>4.6★</strong><span>Valoración</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESTAURANTS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="left">
+          <div class="section-eyebrow">Restaurantes del Campus</div>
+          <h2 class="section-title">Todos los restaurantes</h2>
+          <p class="section-sub">Elige entre los 5 puntos de comida disponibles en la UIDE</p>
+        </div>
+      </div>
+
+      <div class="grid-3 animate-fade-up">
+
+        <!-- Cargo -->
+        <a href="restaurante.html" class="card restaurant-card anim-1">
+          <div class="rest-img">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=200&fit=crop&auto=format" alt="Cargo" onerror="this.style.display='none'"/>
+            <div class="rest-img-overlay">
+              <div class="rest-time-badge">10 min</div>
+              <div class="rest-promo">$1–$6</div>
+            </div>
+          </div>
+          <div class="rest-info">
+            <div class="rest-header">
+              <span class="rest-name">Cargo</span>
+              <div class="rating"><span class="stars">★</span><span class="rating-num">4.5</span></div>
+            </div>
+            <div class="rest-tags">
+              <span class="rest-tag">hamburguesas</span>
+              <span class="rest-tag">pizzas</span>
+              <span class="rest-tag">arepas</span>
+            </div>
+            <div class="rest-footer">
+              <div class="rest-free">Envío $1.00</div>
+              <div class="rest-meta"><span>Zona Food Trucks</span></div>
+            </div>
+          </div>
+        </a>
+
+        <!-- Hanaska -->
+        <a href="hanaska.html" class="card restaurant-card anim-2">
+          <div class="rest-img">
+            <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=400&h=200&fit=crop&auto=format" alt="Hanaska" onerror="this.style.display='none'"/>
+            <div class="rest-img-overlay">
+              <div class="rest-time-badge">15 min</div>
+              <div class="rest-promo">$2–$5</div>
+            </div>
+          </div>
+          <div class="rest-info">
+            <div class="rest-header">
+              <span class="rest-name">Hanaska</span>
+              <div class="rating"><span class="stars">★</span><span class="rating-num">4.4</span></div>
+            </div>
+            <div class="rest-tags">
+              <span class="rest-tag">desayunos</span>
+              <span class="rest-tag">hot dogs</span>
+              <span class="rest-tag">almuerzos</span>
+            </div>
+            <div class="rest-footer">
+              <div class="rest-free">Envío $1.00</div>
+              <div class="rest-meta"><span>Edificio Aulas</span></div>
+            </div>
+          </div>
+        </a>
+
+        <!-- El College -->
+        <a href="colleguet.html" class="card restaurant-card anim-3">
+          <div class="rest-img">
+            <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&h=200&fit=crop&auto=format" alt="El College" onerror="this.style.display='none'"/>
+            <div class="rest-img-overlay">
+              <div class="rest-time-badge">10 min</div>
+              <div class="rest-promo">Mejor precio</div>
+            </div>
+          </div>
+          <div class="rest-info">
+            <div class="rest-header">
+              <span class="rest-name">El College</span>
+              <div class="rating"><span class="stars">★</span><span class="rating-num">4.8</span></div>
+            </div>
+            <div class="rest-tags">
+              <span class="rest-tag">almuerzos</span>
+              <span class="rest-tag">desayunos</span>
+              <span class="rest-tag">bocaditos</span>
+            </div>
+            <div class="rest-footer">
+              <div class="rest-free">Envío $1.00</div>
+              <div class="rest-meta"><span>Frente a Biblioteca</span></div>
+            </div>
+          </div>
+        </a>
+
+        <!-- Piedra Negra -->
+        <a href="piedranegra.html" class="card restaurant-card anim-4">
+          <div class="rest-img">
+            <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400&h=200&fit=crop&auto=format" alt="Piedra Negra" onerror="this.style.display='none'"/>
+            <div class="rest-img-overlay">
+              <div class="rest-time-badge">10 min</div>
+              <div class="rest-promo">$1.50–$4</div>
+            </div>
+          </div>
+          <div class="rest-info">
+            <div class="rest-header">
+              <span class="rest-name">Piedra Negra</span>
+              <div class="rating"><span class="stars">★</span><span class="rating-num">4.5</span></div>
+            </div>
+            <div class="rest-tags">
+              <span class="rest-tag">humitas</span>
+              <span class="rest-tag">tamales</span>
+              <span class="rest-tag">tés</span>
+            </div>
+            <div class="rest-footer">
+              <div class="rest-free">Envío $1.00</div>
+              <div class="rest-meta"><span>Edificio Aulas, Planta Baja</span></div>
+            </div>
+          </div>
+        </a>
+
+        <!-- El Capi -->
+        <a href="capi.html" class="card restaurant-card anim-5">
+          <div class="rest-img">
+            <img src="https://images.unsplash.com/photo-1481931098730-318b6f776db0?w=400&h=200&fit=crop&auto=format" alt="El Capi" onerror="this.style.display='none'"/>
+            <div class="rest-img-overlay">
+              <div class="rest-time-badge">30 min</div>
+              <div class="rest-promo">$2.50–$4.50</div>
+            </div>
+          </div>
+          <div class="rest-info">
+            <div class="rest-header">
+              <span class="rest-name">El Capi</span>
+              <div class="rating"><span class="stars">★</span><span class="rating-num">4.5</span></div>
+            </div>
+            <div class="rest-tags">
+              <span class="rest-tag">cevichochos</span>
+              <span class="rest-tag">hamburguesas</span>
+              <span class="rest-tag">comida rápida</span>
+            </div>
+            <div class="rest-footer">
+              <div class="rest-free">Envío $1.00</div>
+              <div class="rest-meta"><span>Edificio Ing. Automotriz</span></div>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo"><span class="emoji">🎓</span><span>UIDE Eats</span></div>
+        <p>La plataforma de delivery universitaria de la UIDE. Conectamos los restaurantes del campus con la comunidad estudiantil.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <a href="index.html">Inicio</a>
+        <a href="carrito.html">Carrito</a>
+        <a href="pedido.html">Mis pedidos</a>
+        <a href="usuario.html">Mi perfil</a>
+      </div>
+      <div class="footer-col">
+        <h4>Restaurantes</h4>
+        <a href="restaurante.html">Cargo</a>
+        <a href="hanaska.html">Hanaska</a>
+        <a href="colleguet.html">El College</a>
+        <a href="piedranegra.html">Piedra Negra</a>
+        <a href="capi.html">El Capi</a>
+      </div>
+      <div class="footer-col">
+        <h4>Administración</h4>
+        <a href="admin.html">Panel admin</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 <span>UIDE Eats</span>. Proyecto Integrador – Quinto Nivel UIDE
+    </div>
+  </div>
+</footer>
+
+<script src="api.js?v=5"></script>
+<script>
+  var _todosMenus = null;
+  var TIENDA_PAGES = { 1:'restaurante.html', 2:'hanaska.html', 3:'colleguet.html', 4:'piedranegra.html', 5:'capi.html' };
+
+  async function cargarTodosMenus() {
+    if (_todosMenus) return _todosMenus;
+    var ids = [1, 2, 3, 4, 5];
+    var resultados = [];
+    await Promise.all(ids.map(async function(id) {
+      try {
+        var d = await apiFetch(API_BASE + '/api/tiendas/' + id + '/menu');
+        (d.items || []).forEach(function(item) {
+          resultados.push({ nombre: item.nombre, precio: item.precio, categoria: item.categoria || '', tienda: d.tienda.nombre, tienda_id: id });
+        });
+      } catch(e) {}
+    }));
+    _todosMenus = resultados;
+    return resultados;
+  }
+
+  async function buscarHero() {
+    var q = document.getElementById('hero-input').value.trim();
+    var box = document.getElementById('hero-results');
+    if (!q) { box.style.display = 'none'; return; }
+    box.style.display = 'block';
+    box.innerHTML = '<div style="padding:1rem;color:#888;font-size:.9rem;">Buscando...</div>';
+    var items = await cargarTodosMenus();
+    var term = q.toLowerCase();
+    var matches = items.filter(function(i) {
+      return i.nombre.toLowerCase().indexOf(term) !== -1 || i.categoria.toLowerCase().indexOf(term) !== -1;
+    });
+    if (!matches.length) {
+      box.innerHTML = '<div style="padding:1rem;color:#888;font-size:.9rem;">No se encontraron platos para "' + q + '"</div>';
+      return;
+    }
+    box.innerHTML = matches.map(function(i) {
+      var href = (TIENDA_PAGES[i.tienda_id] || 'restaurante.html') + '?q=' + encodeURIComponent(q);
+      return '<a href="' + href + '" style="display:flex;justify-content:space-between;align-items:center;padding:.75rem 1rem;border-bottom:1px solid #f0f0f0;text-decoration:none;color:#222;transition:background .15s;" onmouseover="this.style.background=\'#fff8f5\'" onmouseout="this.style.background=\'\'">'+
+        '<div><div style="font-weight:600;font-size:.95rem;">' + i.nombre + '</div>'+
+        '<div style="font-size:.78rem;color:#888;margin-top:.1rem;">' + i.tienda + ' · ' + (i.categoria || '') + '</div></div>'+
+        '<div style="font-weight:700;color:#e85d2f;font-size:.95rem;">$' + parseFloat(i.precio).toFixed(2) + '</div>'+
+      '</a>';
+    }).join('');
+  }
+
+  document.getElementById('hero-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') buscarHero();
+  });
+  document.getElementById('hero-input').addEventListener('input', function() {
+    if (!this.value.trim()) document.getElementById('hero-results').style.display = 'none';
+  });
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.hero-search') && !e.target.closest('#hero-results')) {
+      document.getElementById('hero-results').style.display = 'none';
+    }
+  });
+
+  function filtrarRestaurantes(q) {
+    var term = (q || '').toLowerCase().trim();
+    document.querySelectorAll('.restaurant-card').forEach(function(card) {
+      if (!term) { card.style.display = ''; return; }
+      var nombre = (card.querySelector('.rest-name') || {}).textContent || '';
+      var tags   = Array.from(card.querySelectorAll('.rest-tag')).map(function(t){ return t.textContent; }).join(' ');
+      var match  = (nombre + ' ' + tags).toLowerCase().indexOf(term) !== -1;
+      card.style.display = match ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>

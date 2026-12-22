@@ -1,0 +1,212 @@
+/* ===== TRACKING LAYOUT ===== */
+.tracking-layout {
+  display: grid; grid-template-columns: 1fr 400px;
+  gap: 2rem; padding: 2rem 0;
+  align-items: start;
+}
+ 
+/* ===== STATUS HEADER ===== */
+.order-status-header {
+  background: linear-gradient(135deg, #1A1206 0%, #3D2005 100%);
+  padding: 2.5rem 0; margin-bottom: 0;
+}
+.order-status-inner {
+  max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem;
+}
+.order-status-info h2 { color: white; margin-bottom: 0.5rem; }
+.order-status-info p { color: rgba(255,255,255,0.6); font-size: 0.9rem; }
+.order-id-badge {
+  background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.85);
+  border: 1px solid rgba(255,255,255,0.2); padding: 0.4rem 0.875rem;
+  border-radius: 20px; font-size: 0.875rem; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 0.375rem; margin-bottom: 0.625rem;
+}
+.order-eta {
+  text-align: center; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius); padding: 1.25rem 1.75rem;
+  color: white; flex-shrink: 0;
+}
+.order-eta .eta-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.55); margin-bottom: 0.375rem; }
+.order-eta .eta-time { font-family: var(--font-display); font-size: 2.5rem; font-weight: 800; line-height: 1; }
+.order-eta .eta-unit { font-size: 0.875rem; color: rgba(255,255,255,0.7); margin-top: 0.25rem; }
+ 
+/* ===== PROGRESS TRACKER ===== */
+.progress-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 1.5rem;
+}
+.progress-card-header { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.progress-card-header h3 { font-size: 1rem; }
+ 
+.tracker-steps { padding: 1.5rem; }
+.tracker-step {
+  display: flex; gap: 1.25rem; position: relative;
+  padding-bottom: 2rem;
+}
+.tracker-step:last-child { padding-bottom: 0; }
+.step-left { display: flex; flex-direction: column; align-items: center; }
+.step-dot {
+  width: 42px; height: 42px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0; border: 3px solid var(--border);
+  background: var(--bg); transition: var(--transition); position: relative; z-index: 1;
+}
+.step-line {
+  width: 2px; flex: 1; background: var(--border); margin: 4px 0;
+  min-height: 24px; transition: background 0.4s ease;
+}
+.tracker-step.done .step-dot { background: var(--success); border-color: var(--success); color: white; }
+.tracker-step.done .step-line { background: var(--success); }
+.tracker-step.active .step-dot { background: var(--primary); border-color: var(--primary); color: white; box-shadow: 0 0 0 6px var(--primary-light); animation: pulse-dot 1.5s infinite; }
+.tracker-step.active .step-line { background: var(--border); }
+.tracker-step.pending .step-dot { opacity: 0.45; }
+@keyframes pulse-dot { 0%,100%{ box-shadow: 0 0 0 0 rgba(240,78,45,0.3); } 50%{ box-shadow: 0 0 0 8px rgba(240,78,45,0.15); } }
+ 
+.step-content { flex: 1; padding-top: 0.5rem; }
+.step-content .step-title { font-weight: 700; margin-bottom: 0.2rem; }
+.step-content .step-desc { font-size: 0.8625rem; color: var(--text-muted); }
+.step-content .step-time { font-size: 0.75rem; color: var(--success); font-weight: 600; margin-top: 0.25rem; }
+.step-content .step-time.pending { color: var(--text-muted); }
+ 
+/* Live chat with driver */
+.driver-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.25rem; margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.driver-avatar {
+  width: 54px; height: 54px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-light), var(--primary-mid));
+  display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+  flex-shrink: 0; border: 3px solid var(--primary-mid);
+}
+.driver-info { flex: 1; }
+.driver-info .driver-name { font-weight: 700; margin-bottom: 0.125rem; }
+.driver-info .driver-sub { font-size: 0.8rem; color: var(--text-muted); }
+.driver-rating { display: flex; align-items: center; gap: 0.25rem; font-size: 0.8rem; margin-top: 0.25rem; }
+.driver-actions { display: flex; gap: 0.5rem; }
+.driver-action-btn {
+  width: 42px; height: 42px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border); background: var(--card);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; cursor: pointer; transition: var(--transition);
+}
+.driver-action-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+ 
+/* Map */
+.map-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); overflow: hidden;
+}
+.map-placeholder {
+  height: 320px; background: linear-gradient(135deg, #e8f4f8, #d1ecf5);
+  position: relative; display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.map-grid {
+  position: absolute; inset: 0;
+  background-image: 
+    linear-gradient(rgba(0,0,0,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.map-road-h, .map-road-v {
+  position: absolute; background: rgba(255,255,255,0.8);
+}
+.map-road-h { height: 8px; left: 0; right: 0; }
+.map-road-h:nth-child(1) { top: 35%; }
+.map-road-h:nth-child(2) { top: 65%; }
+.map-road-v { width: 8px; top: 0; bottom: 0; }
+.map-road-v:nth-child(3) { left: 30%; }
+.map-road-v:nth-child(4) { left: 70%; }
+.map-marker {
+  position: absolute; display: flex; flex-direction: column; align-items: center;
+  z-index: 2;
+}
+.marker-dot {
+  width: 40px; height: 40px; border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg); display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow);
+}
+.marker-dot span { transform: rotate(45deg); font-size: 1.1rem; }
+.marker-label { margin-top: 0.25rem; background: white; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.7rem; font-weight: 700; box-shadow: var(--shadow-xs); white-space: nowrap; }
+.map-driver-marker .marker-dot { background: var(--primary); }
+.map-origin .marker-dot { background: var(--success); }
+.map-dest .marker-dot { background: var(--info); }
+.map-route {
+  position: absolute; z-index: 1;
+  border: 3px dashed rgba(240,78,45,0.5); width: 40%; height: 30%;
+  border-radius: 50%; top: 25%; left: 25%;
+}
+.map-card-footer { padding: 1rem 1.25rem; border-top: 1px solid var(--border); }
+ 
+/* Order items */
+.order-items-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+}
+.order-items-header { padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.order-items-header h3 { font-size: 0.9375rem; }
+.order-item-row {
+  display: flex; gap: 0.875rem; padding: 0.875rem 1.25rem;
+  border-bottom: 1px solid var(--border); align-items: center;
+}
+.order-item-row:last-child { border-bottom: none; }
+.order-item-qty { width: 24px; height: 24px; background: var(--primary); color: white; border-radius: var(--radius-xs); font-size: 0.75rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.order-item-name { flex: 1; font-size: 0.875rem; font-weight: 600; }
+.order-item-price { font-weight: 700; font-size: 0.875rem; color: var(--text); }
+.order-items-footer { padding: 1rem 1.25rem; border-top: 2px solid var(--dark); }
+.order-items-total { display: flex; justify-content: space-between; font-weight: 800; font-size: 1rem; }
+.order-items-total .total-v { font-family: var(--font-display); font-size: 1.25rem; }
+ 
+/* Help / Support */
+.help-card {
+  background: var(--primary-light); border: 1px solid var(--primary-mid);
+  border-radius: var(--radius); padding: 1.25rem; display: flex; gap: 0.875rem; align-items: center;
+}
+.help-icon { font-size: 1.5rem; flex-shrink: 0; }
+.help-text strong { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.2rem; }
+.help-text span { font-size: 0.8rem; color: var(--text-muted); }
+.help-card .btn { margin-left: auto; flex-shrink: 0; }
+ 
+@media (max-width: 900px) {
+  .tracking-layout { grid-template-columns: 1fr; }
+  .order-status-inner { flex-direction: column; }
+  .order-eta { align-self: stretch; display: flex; gap: 1rem; align-items: center; text-align: left; }
+}
+
+/* ===== RESPONSIVE MÓVIL ===== */
+@media (max-width: 640px) {
+  /* Status header */
+  .order-status-header { padding: 1.75rem 0; }
+  .order-status-inner { gap: 1rem; }
+  .order-status-info h2 { font-size: 1.1rem; }
+  .order-eta .eta-time { font-size: 2rem; }
+
+  /* Tracking layout padding */
+  .tracking-layout { padding: 1.25rem 0; gap: 1.25rem; }
+
+  /* Progress steps */
+  .tracker-steps { padding: 1.25rem; }
+  .tracker-step { gap: 1rem; padding-bottom: 1.5rem; }
+  .step-dot { width: 36px; height: 36px; font-size: 0.95rem; }
+  .step-content .step-title { font-size: 0.9rem; }
+  .step-content .step-desc { font-size: 0.8rem; }
+
+  /* Driver card */
+  .driver-card { flex-wrap: wrap; gap: 0.75rem; }
+  .driver-actions { width: 100%; justify-content: flex-end; }
+
+  /* Map */
+  .map-placeholder { height: 220px; }
+
+  /* Order items */
+  .order-item-row { gap: 0.625rem; padding: 0.75rem 1rem; }
+  .order-item-name { font-size: 0.8125rem; word-break: break-word; }
+
+  /* Help card */
+  .help-card { flex-wrap: wrap; gap: 0.625rem; }
+  .help-card .btn { width: 100%; margin-left: 0; margin-top: 0.25rem; }
+}
+ 

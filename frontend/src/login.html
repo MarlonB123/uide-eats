@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Iniciar sesión – UIDE Eats</title>
+  <link rel="stylesheet" href="main.css"/>
+  <link rel="stylesheet" href="login.css"/>
+</head>
+<body>
+ 
+<div class="auth-page">
+ 
+  <!-- VISUAL SIDE -->
+  <div class="auth-visual">
+    <div class="auth-visual-content animate-fade-up">
+      <div class="auth-visual-logo">🎓</div>
+      <h2>UIDE Eats</h2>
+      <p>Tu plataforma de delivery universitaria. Restaurantes del campus UIDE, entregas rápidas dentro del campus.</p>
+ 
+      <div class="auth-visual-cards">
+        <div class="auth-mini-card">
+          <span class="mc-icon">⚡</span>
+          <div class="mc-text">
+            <strong>Entrega ultra rápida</strong>
+            <span>Promedio de 20–35 minutos</span>
+          </div>
+        </div>
+        <div class="auth-mini-card">
+          <span class="mc-icon">🏪</span>
+          <div class="mc-text">
+            <strong>5 restaurantes en el campus</strong>
+            <span>Cargo, Hanaska, El College, Piedra Negra y El Capi</span>
+          </div>
+        </div>
+        <div class="auth-mini-card">
+          <span class="mc-icon">📍</span>
+          <div class="mc-text">
+            <strong>Rastreo en tiempo real</strong>
+            <span>Sigue tu pedido en cada paso</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- FORM SIDE -->
+  <div class="auth-form-side">
+    <div class="auth-box animate-fade-up">
+ 
+      <div class="auth-header">
+        <a href="index.html" class="back-link">← Volver al inicio</a>
+        <h1>Bienvenido de vuelta 👋</h1>
+        <p>Ingresa tus datos para acceder a tu cuenta.</p>
+      </div>
+
+      <form class="auth-form" onsubmit="handleLogin(event)">
+ 
+        <div class="form-group">
+          <label class="form-label">Correo electrónico</label>
+          <div class="input-group">
+            <span class="input-icon">✉️</span>
+            <input type="email" class="form-input" id="email" placeholder="tu@email.com" required/>
+          </div>
+        </div>
+ 
+        <div class="form-group">
+          <label class="form-label">Contraseña</label>
+          <div class="input-group">
+            <span class="input-icon">🔒</span>
+            <input type="password" class="form-input" id="password" placeholder="••••••••" required/>
+            <button type="button" class="input-icon-right" onclick="togglePwd(this)">👁️</button>
+          </div>
+        </div>
+ 
+ 
+        <button type="submit" class="btn btn-primary btn-full btn-lg">
+          Iniciar sesión
+        </button>
+        <div id="login-error" class="alert alert-error" style="display:none;margin-top:.5rem;"></div>
+
+      </form>
+ 
+      <div class="auth-footer">
+        ¿No tienes cuenta? <a href="register.html">Regístrate gratis</a>
+      </div>
+    </div>
+  </div>
+ 
+</div>
+ 
+<script src="api.js?v=5"></script>
+<script>
+  function togglePwd(btn) {
+    const input = btn.closest('.input-group').querySelector('input');
+    input.type = input.type === 'password' ? 'text' : 'password';
+    btn.textContent = input.type === 'password' ? '👁️' : '🙈';
+  }
+
+  async function handleLogin(e) {
+    e.preventDefault();
+    const btn   = e.target.querySelector('[type=submit]');
+    const email = document.getElementById('email').value.trim();
+    const pass  = document.getElementById('password').value;
+    btn.textContent = 'Ingresando...';
+    btn.disabled = true;
+    try {
+      const data = await apiLogin(email, pass);
+      const rol = data.usuario ? data.usuario.rol_id : 1;
+      if (rol === 2) { window.location.href = 'repartidor.html'; }
+      else if (rol === 3) { window.location.href = 'admin.html'; }
+      else if (rol === 4) { window.location.href = 'admin-restaurante.html'; }
+      else { window.location.href = 'index.html'; }
+    } catch (err) {
+      btn.textContent = 'Iniciar sesión';
+      btn.disabled = false;
+      var errEl = document.getElementById('login-error');
+      errEl.textContent = '❌ ' + err.message;
+      errEl.style.display = 'flex';
+    }
+  }
+</script>
+</body>
+</html>
